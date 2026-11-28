@@ -539,6 +539,20 @@
   body.phone #cat #catGrid{grid-template-columns:1fr!important}
   body.phone #people > *{min-height:52px}
   body.phone #roomTip{font-size:14.5px!important;padding:12px 14px!important;border-radius:14px!important}
+  /* ===== téléphone : visiter le bunker ===== */
+  #mlevels,#mfocus{display:none}
+  body.phone.phoneRun #mlevels{display:flex;flex-direction:column;gap:4px;position:fixed;right:8px;top:calc(env(safe-area-inset-top) + 104px);max-height:calc(100dvh - 320px - env(safe-area-inset-top) - env(safe-area-inset-bottom));z-index:5;overflow-y:auto;scrollbar-width:none;padding:4px;border-radius:22px;background:rgba(16,19,17,.72);border:1px solid #2e3632}
+  #mlevels::-webkit-scrollbar{display:none}
+  #mlevels button{flex:none;width:38px;height:34px;border-radius:17px;border:none;background:none;color:#a8a090;font:800 13px var(--corps)}
+  #mlevels button.on{background:var(--ambre,#f2a531);color:#14110c;box-shadow:0 0 0 3px rgba(242,165,49,.25)}
+  body.phone.phoneRun #mfocus:not([hidden]){display:flex;align-items:center;gap:6px;position:fixed;left:84px;right:62px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:6;animation:dropIn .2s}
+  #mfocus button{height:52px;border-radius:14px;border:1px solid #0b0d0c;background:rgba(38,46,42,.95);color:var(--email,#ece4cf);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+  #mfocus .fp,#mfocus .fn{width:44px;flex:none;font-size:16px} #mfocus .fc{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 10px;text-align:left}
+  #mfocus .fc i{font-style:normal;font-size:22px} #mfocus .fc span{min-width:0} #mfocus .fc b{display:block;font:800 14.5px var(--corps);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #mfocus .fc small{display:block;font-size:11.5px;color:#a89a80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.phone.focusing #mSpd{display:none}
+  /* pendant qu'on fait glisser la vue, les commandes s'effacent */
+  body.phone.panning #mthumb,body.phone.panning #mzoom,body.phone.panning #mlevels,body.phone.panning #mfocus{opacity:.18;transition:opacity .2s}
+  body.phone #mthumb,body.phone #mzoom,body.phone #mlevels,body.phone #mfocus{transition:opacity .35s}
   /* téléphone et tablette */
   html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
   #c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -6489,6 +6503,7 @@ function phoneRender() {
   document.querySelectorAll('#mtab [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === act));
   document.body.classList.toggle('sheetOpen', Object.keys(SHEETS).some(sheetOpen) || !!state.modal);
   for (const el of document.querySelectorAll(SHEET_SEL)) if (!el.hidden && el.offsetParent !== null) fontFloor(el);
+  if (state.view === 'side') visitRender();
   const pb = document.querySelector('#mtab [data-tab="people"]'); pb.querySelector('i').textContent = AV() ? '💰' : '👥'; pb.querySelector('span').textContent = AV() ? 'Préparatifs' : 'Habitants';
   const bd = document.querySelector('#mtab [data-tab="mAlerts"] .bdg'); bd.hidden = !notifUnread; bd.textContent = notifUnread > 9 ? '9+' : notifUnread;
   // la bande de pose
@@ -6515,7 +6530,7 @@ function openRoomCard(rm, x, y) {
     + `<button class="rc-see"><i>🔍</i><span><b>Voir la salle</b><small>de près, avec ses habitants</small></span></button></div>`;
   el.hidden = false; phoneRender();
   const u = el.querySelector('.rc-up'); if (u) u.onclick = () => { queueRoomUp(rm); notify(`${BUILD[rm.type].nom} : amélioration lancée.`, 'ok', '⭐'); el.hidden = true; phoneRender(); };
-  el.querySelector('.rc-see').onclick = () => { el.hidden = true; const r = roomUnder(x, y); if (r) enterRoom(r); phoneRender(); };
+  el.querySelector('.rc-see').onclick = () => { el.hidden = true; focusRoom(rm); phoneRender(); };
 }
 // le pouce : lecture et vitesse en bas à gauche
 function thumbInit() {
@@ -6579,6 +6594,65 @@ function fontFloor(root) {
     for (const m of ms) { const t = m.target.nodeType === 1 ? m.target : m.target.parentElement; const sh = t && t.closest(SHEET_SEL); if (sh) pend.add(sh); }
     if (pend.size && !sched) { sched = true; requestAnimationFrame(() => { sched = false; for (const r of pend) fontFloor(r); pend.clear(); }); }
   }).observe(document.body, { childList: true, subtree: true });
+}
+
+// =====================================================================
+//  Téléphone : visiter le bunker (28/11) — double tapotement, ascenseur des niveaux, salle par salle
+// =====================================================================
+const roomZ = rm => clamp(innerWidth/(((rm ? rm.x1 - rm.x0 : 120)) + 36), minZoom(), 6);   // zoom où une salle remplit la largeur
+const overviewZ = () => Math.max(minZoom(), innerWidth/420);
+function tapAt(x, y) {
+  if (state.build) { clickAt(x, y); return; }   // en pose, pas d'attente : le toucher pose
+  const t = performance.now(), last = tapAt.last;
+  if (last && t - last.t < 300 && Math.hypot(x - last.x, y - last.y) < 40) { clearTimeout(last.timer); tapAt.last = null; zoomAt(x, y); return; }
+  tapAt.last = { t, x, y, timer: setTimeout(() => { tapAt.last = null; clickAt(x, y); }, 260) };
+}
+function zoomAt(x, y) {   // double tapotement : on plonge vers ce point, ou on remonte
+  const [wx, wy] = toWorld(x, y), rm = sroomAt(x, y);
+  if (rm && BUILD[rm.type] && !(state.focus === rm.id && Z > roomZ(rm)*0.85)) focusRoom(rm);   // une salle sous le doigt : on la cadre
+  else if (Z > overviewZ()*1.4) { state.focus = null; camGoal = { x: wx, y: wy, Z: overviewZ() }; }   // déjà près : on remonte voir tout le bunker
+  else camGoal = { x: wx, y: wy, Z: Math.min(6, Z*2.2) };
+  inertia = null; phoneRender();
+}
+function focusRoom(rm) {   // cadrer une salle, et la parcourir salle par salle
+  state.focus = rm.id; inertia = null;
+  camGoal = { x: (rm.x0 + rm.x1)/2, y: LV[rm.l] - RH/2 + 8, Z: roomZ(rm) };
+  phoneRender();
+}
+const visitRooms = () => SROOMS.filter(r => !r.shaft && r.type && BUILD[r.type]).sort((a, b) => a.l - b.l || a.x0 - b.x0);
+function focusStep(d) { const L = visitRooms(), i = L.findIndex(r => r.id === state.focus); const n = L[(i + d + L.length) % L.length]; if (n) focusRoom(n); }
+function goLevel(l) {   // l'ascenseur : on descend au niveau choisi
+  state.focus = null; inertia = null;
+  const rooms = SROOMS.filter(r => !r.shaft && r.type && r.l === l);
+  const cx = rooms.length ? (Math.min(...rooms.map(r => r.x0)) + Math.max(...rooms.map(r => r.x1)))/2 : 340;
+  camGoal = { x: cx, y: LV[l] - RH/2, Z: Math.max(Z, roomZ(null)*0.75) };
+  phoneRender();
+}
+function visitRender() {   // l'ascenseur des niveaux et la barre de visite
+  let rail = $('mlevels');
+  if (!rail) {
+    rail = document.createElement('div'); rail.id = 'mlevels'; document.body.appendChild(rail);
+    const f = document.createElement('div'); f.id = 'mfocus'; f.hidden = true; document.body.appendChild(f);
+  }
+  const deep = Math.max(1, ...SROOMS.filter(r => !r.shaft).map(r => r.l), ...CELLS.filter(c => c.state !== 'roche').map(c => c.l));
+  const cur = LV.reduce((b, y, i) => Math.abs(y - RH/2 - cam.y) < Math.abs(LV[b] - RH/2 - cam.y) ? i : b, 0);
+  const key = deep + ':' + cur;
+  if (rail.dataset.k !== key) {
+    rail.dataset.k = key;
+    rail.innerHTML = Array.from({ length: Math.min(LV.length, deep + 2) }, (_, l) => `<button data-l="${l}" class="${l === cur ? 'on' : ''}">${l ? '−' + l : '⌂'}</button>`).join('');
+    rail.querySelectorAll('[data-l]').forEach(b => b.onclick = () => goLevel(+b.dataset.l));
+  }
+  // la barre de visite : on suit une salle tant que la vue reste dessus
+  const f = $('mfocus'), rm = state.focus && SROOMS.find(r => r.id === state.focus);
+  if (rm && Math.abs(cam.x - (rm.x0 + rm.x1)/2) < (rm.x1 - rm.x0)*0.8 && Math.abs(cam.y - (LV[rm.l] - RH/2)) < RH && Z > roomZ(rm)*0.6) {
+    if (f.dataset.k !== rm.id) {
+      f.dataset.k = rm.id; const L = visitRooms(), i = L.findIndex(r => r.id === rm.id);
+      f.innerHTML = `<button class="fp" aria-label="Salle précédente">◀</button><button class="fc"><i>${ROOM_IC[rm.type] || '🏗'}</i><span><b>${BUILD[rm.type].nom}</b><small>niveau ${rm.l ? '−' + rm.l : 'sas'} · ${i + 1}/${L.length} · touchez pour la fiche</small></span></button><button class="fn" aria-label="Salle suivante">▶</button>`;
+      f.querySelector('.fp').onclick = () => focusStep(-1); f.querySelector('.fn').onclick = () => focusStep(1);
+      f.querySelector('.fc').onclick = () => { const r2 = SROOMS.find(r => r.id === state.focus); if (r2) openRoomCard(r2, innerWidth/2, innerHeight/2); };
+    }
+    f.hidden = false; document.body.classList.add('focusing');
+  } else { f.hidden = true; f.dataset.k = ''; document.body.classList.remove('focusing'); if (state.focus && !camGoal) state.focus = null; }
 }
 
 // =====================================================================
@@ -7007,7 +7081,7 @@ cv.addEventListener('touchmove', e => {
     cam.x = tch.pinch.w[0] - (q.mx - innerWidth/2)/Z; cam.y = tch.pinch.w[1] - (q.my - innerHeight/2)/Z; return;
   }
   const a = t[0], dx = a.clientX - tch.x, dy = a.clientY - tch.y;
-  if (Math.hypot(dx, dy) > 10) { tch.moved = true; clearTimeout(tch.lp); }
+  if (Math.hypot(dx, dy) > 10) { tch.moved = true; clearTimeout(tch.lp); document.body.classList.add('panning'); clearTimeout(tapAt.pt); tapAt.pt = setTimeout(() => document.body.classList.remove('panning'), 1400); }
   if (tch.moved && !tch.pinch) { camGoal = null; cam.x = tch.cx - dx/Z; cam.y = tch.cy - dy/Z; }
   if (tch.hist) { tch.hist.push([performance.now(), a.clientX, a.clientY]); if (tch.hist.length > 6) tch.hist.shift(); }
 }, { passive: false });
@@ -7017,7 +7091,7 @@ cv.addEventListener('touchend', e => {
     const a = e.touches[0]; tch = { x: a.clientX, y: a.clientY, cx: cam.x, cy: cam.y, moved: true, long: false, pinch: null }; return;
   }
   clearTimeout(tch.lp); const c = e.changedTouches[0];
-  if (!tch.moved && !tch.long) clickAt(c.clientX, c.clientY);
+  if (!tch.moved && !tch.long) tapAt(c.clientX, c.clientY);
   else if (tch.moved && !tch.pinch && tch.hist && tch.hist.length > 1) {   // on lâche en glissant : la vue continue sur son élan
     const now = performance.now(), h = tch.hist.filter(q => now - q[0] < 90), a0 = h[0] || tch.hist[0], a1 = tch.hist[tch.hist.length - 1], dt = Math.max(16, a1[0] - a0[0]);
     const vx = -(a1[1] - a0[1])/dt*1000/Z, vy = -(a1[2] - a0[2])/dt*1000/Z;
