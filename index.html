@@ -448,10 +448,13 @@
   #mtab .bdg{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:9px;background:#d9452b;color:#fff;font:800 11px/18px var(--corps);font-style:normal;padding:0 4px}
   body.phone.phoneRun #mzoom{display:flex;flex-direction:column;gap:8px;position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:6}
   #mzoom button{width:46px;height:46px;border-radius:50%;border:1px solid #0b0d0c;background:rgba(38,46,42,.92);color:var(--email,#ece4cf);font:800 22px var(--corps);box-shadow:0 4px 12px rgba(0,0,0,.5)}
-  /* la bande de pose, en haut */
-  body.phone.phoneRun #mPose:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 100px);z-index:7;padding:8px 8px 8px 12px;border-radius:14px;background:rgba(40,34,20,.96);border:1px solid var(--ambre,#f2a531);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+  /* la bande de pose : en bas, juste au-dessus des cinq touches, pour ne jamais couvrir le premier niveau ; lecture et zoom montent d'un cran */
+  body.phone.phoneRun #mPose:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 72px);min-height:56px;box-sizing:border-box;z-index:7;padding:8px 8px 8px 12px;border-radius:14px;background:rgba(40,34,20,.96);border:1px solid var(--ambre,#f2a531);box-shadow:0 8px 20px rgba(0,0,0,.5)}
   #mPose>i{font-style:normal;font-size:26px} #mPose span{flex:1;min-width:0;font-size:15px;line-height:1.2;color:var(--email,#ece4cf)} #mPose small{display:block;font-size:12px;color:#d8c49a}
-  #mPose button{height:40px;border-radius:10px;border:1px solid #0b0d0c;font:800 14px var(--corps)} #mPose .pi{width:40px;background:#2a2418;color:var(--email,#ece4cf)} #mPose .px{padding:0 12px;background:#6a3a2a;color:#fff}
+  #mPose span,#mPose small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.phone.phoneRun #mPose:not([hidden]) ~ #mthumb,body.phone.phoneRun #mPose:not([hidden]) ~ #mzoom{bottom:calc(env(safe-area-inset-bottom) + 138px)}
+  body.phone.phoneRun #mPose:not([hidden]) ~ #mfocus,body.phone.building #notifs{display:none!important}
+  #mPose button{height:44px;border-radius:10px;border:1px solid #0b0d0c;font:800 14px var(--corps)} #mPose .pi{width:44px;background:#2a2418;color:var(--email,#ece4cf)} #mPose .px{padding:0 12px;background:#6a3a2a;color:#fff}
   /* les tiroirs : panneaux, liste des salles, fenêtres */
   body.phone #list,body.phone #dir,body.phone #shop,body.phone #cat,body.phone #fiche,body.phone #build,body.phone .msheet:not([hidden]),body.phone.hotOpen #hot:not([hidden]){position:fixed!important;display:block;left:0!important;right:0!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 66px)!important;width:auto!important;max-width:none!important;max-height:62vh!important;overflow:auto!important;border-radius:18px 18px 0 0!important;padding:26px 14px 14px!important;z-index:7!important;transform:none!important;box-shadow:0 -14px 30px rgba(0,0,0,.6)!important;background:linear-gradient(180deg,#232b27,#181d1a)!important;border:1px solid #3a4640!important;border-bottom:none!important;animation:sheetUp .22s ease-out}
   body.phone #list[hidden],body.phone #dir[hidden],body.phone #shop[hidden],body.phone #cat[hidden],body.phone #fiche[hidden],body.phone #build[hidden]{display:none!important}
@@ -6533,7 +6536,7 @@ function phoneRender() {
   const pose = $('mPose');
   if (state.build && BUILD[state.tool] && state.view === 'side') {
     const b = BUILD[state.tool], k = state.tool + state.tier;
-    if (pose.dataset.k !== k) { pose.dataset.k = k; pose.innerHTML = `<i>${ROOM_IC[state.tool] || '🏗'}</i><span><b>${b.nom}</b> · ${costTxt(Math.round(b.pieces*TIERS[state.tier || 'std'].cost))}<small>Touchez une zone verte pour la poser</small></span><button class="pi" aria-label="Détails">ⓘ</button><button class="px">Annuler</button>`;
+    if (pose.dataset.k !== k) { pose.dataset.k = k; pose.innerHTML = `<i>${ROOM_IC[state.tool] || '🏗'}</i><span><b>${b.nom}</b> · ${costTxt(Math.round(b.pieces*TIERS[state.tier || 'std'].cost))}<small>Touchez une zone verte</small></span><button class="pi" aria-label="Détails">ⓘ</button><button class="px">Annuler</button>`;
       pose.querySelector('.pi').onclick = () => { showHotTip(state.tool); $('hotTip').classList.add('full'); };
       pose.querySelector('.px').onclick = () => { if (state.build) toggleBuild(); $('hotTip').hidden = true; phoneRender(); }; }
     pose.hidden = false;
