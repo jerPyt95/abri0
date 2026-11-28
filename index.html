@@ -1397,6 +1397,10 @@ function step(dtReal) {
 //  Rendu
 // ---------------------------------------------------------------------
 const cv = document.getElementById('c'); ctx = cv.getContext('2d');
+// Téléphone : le canevas est dessiné à la densité de l'écran (plafonnée à 2), sinon l'image est floue sur un écran rétina.
+// Tout le rendu pose ses repères par ctx.setTransform : on y glisse la densité, le reste du code continue de raisonner en points d'écran.
+let DPR = PHONE ? Math.min(2, window.devicePixelRatio || 1) : 1;
+if (PHONE) { const st = ctx.setTransform.bind(ctx); ctx.setTransform = (a, b, c, d, e, f) => st(a*DPR, b*DPR, c*DPR, d*DPR, e*DPR, f*DPR); }
 const lightC = document.createElement('canvas'), lc = lightC.getContext('2d');
 const LS = 0.5;   // résolution du calque d'ombre et de lumière : moitié de l'écran, 4 fois moins de pixels
 let MAP = null, Z = 2, camX = 0, camY = 0;
@@ -1452,7 +1456,9 @@ function drawRoomFocus() {   // assombrit tout sauf la salle où l'on est entré
   ctx.strokeStyle = `rgba(224,164,58,${0.55*state.roomFade})`; ctx.lineWidth = 1.5; ctx.strokeRect(x - 1, y - 1, w + 2, h + 2);
 }
 function resize() {
-  cv.width = innerWidth; cv.height = innerHeight; lightC.width = Math.ceil(innerWidth*LS); lightC.height = Math.ceil(innerHeight*LS);
+  cv.width = Math.round(innerWidth*DPR); cv.height = Math.round(innerHeight*DPR);
+  if (PHONE) { cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; }
+  lightC.width = Math.ceil(innerWidth*LS); lightC.height = Math.ceil(innerHeight*LS);
   VIEWS.side.Z = fitView('side'); VIEWS.top.Z = fitView('top');
   const wChanged = resize.w !== innerWidth; resize.w = innerWidth;   // seule une vraie rotation (largeur) recadre : la barre d'adresse du téléphone ne change que la hauteur
   if (wChanged) { Z = fitView(state.view); if (innerWidth < 760 && state.view === 'side') { Z = Math.max(Z, innerWidth/400); cam.x = 340; cam.y = 220; camGoal = null; } }   // téléphone : on cadre sur le bunker
@@ -7193,6 +7199,10 @@ function clampCam() {   // vue de face : la caméra ne sort jamais du terrain
 function frame(now) {
   if (PHONE && now - (frame.lr || 0) < 31) { requestAnimationFrame(frame); return; } frame.lr = now;
   if (document.body.classList.contains('building') !== !!state.build) document.body.classList.toggle('building', !!state.build);   // la barre du téléphone suit le mode pose
+  if (DPR > 1 && $('intro').hidden && !document.hidden && now - last < 200) {   // téléphone trop lent à cette netteté : on la baisse d'un cran (2, puis 1,5, puis 1)
+    frame.fs = (frame.fs || 0) + (now - last); frame.fn = (frame.fn || 0) + 1;
+    if (frame.fn >= 90) { if (frame.fs/frame.fn > 45) { DPR = DPR > 1.5 ? 1.5 : 1; resize(); } frame.fs = frame.fn = 0; }
+  }
   const dt = Math.min(0.1, (now - last)/1000); last = now;
   const pan = 300/Z*dt;
   if (keys.has('KeyW') || keys.has('ArrowUp')) cam.y -= pan; if (keys.has('KeyS') || keys.has('ArrowDown')) cam.y += pan;
