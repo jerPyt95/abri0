@@ -476,6 +476,10 @@
     #hotTip .mtip button{width:40px;height:40px;border-radius:10px;border:1px solid var(--rivet,#3a3226);background:#221d16;color:var(--email,#ece4cf);font-size:18px;flex:none}
     #hotTip:not(.full) > :not(.mtip){display:none}
     #hotTip.full .mtip{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--rivet,#3a3226)} #hotTip.full .th{display:none!important}
+    /* la carte « prochaine étape » : jamais pendant une pose (la bande de la salle suffit), compacte sinon, et un toucher la ferme */
+    body.building #nextStep{display:none!important}
+    #nextStep,body.simple #nextStep{left:6px!important;right:6px;width:auto!important;max-width:none!important;transform:none!important;bottom:calc(80px + env(safe-area-inset-bottom))!important;max-height:64px;overflow:hidden}
+    #nextStep .ns-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important}
     /* les panneaux laissent voir le bunker */
     #list,#dir,#build,#shop,#cat,#fiche{max-height:52vh!important}
     #roomTip{max-height:40vh;overflow:auto}
@@ -5258,10 +5262,13 @@ function renderNext(force) {
   el.hidden = !show; if (!show) return;
   const n = nextStep();
   if (n.c !== 'urg' && !(state.build && BUILD[state.tool])) { el.hidden = true; nextKey = ''; return; }   // le « ! » de la barre suffit ; la carte ne sert qu'à l'urgence et pendant la pose
-  const key = n.k + n.t + (n.b ? n.b[0] : ''); if (key === nextKey) return; nextKey = key;
+  const key = n.k + n.t + (n.b ? n.b[0] : '');
+  if (PHONE && (state.build || el.dataset.dis === key)) { el.hidden = true; return; }   // téléphone : rien pendant la pose ; une carte fermée reste fermée
+  if (key === nextKey) return; nextKey = key;
   el.className = 'pnl ' + n.c;
   el.innerHTML = `<span class="ns-i">${n.i}</span><span><span class="ns-k">${n.k}</span><div class="ns-t">${n.t}</div></span>${n.b ? `<button class="vbtn" id="nsGo">${n.b[0]}</button>` : ''}`;
-  if (n.b) $('nsGo').onclick = () => { n.b[1](); nextKey = ''; renderNext(true); updateUI(true); };
+  if (n.b) $('nsGo').onclick = e => { e.stopPropagation(); n.b[1](); nextKey = ''; renderNext(true); updateUI(true); };
+  el.onclick = () => { if (PHONE) { el.dataset.dis = key; el.hidden = true; } };   // un toucher la ferme
 }
 
 // --- construire plus vite, et comprendre ce qu'on construit
