@@ -426,6 +426,7 @@
   body.building #mbCancel{display:flex} body.building #mbBuild{flex:0 0 auto;padding:0 14px} body.building #mbBuild span{display:none}
   #hot .mn,#hot .mr{display:none}
   button,.vbtn,a{touch-action:manipulation}
+  #hotTip .mtip{display:none}
   /* téléphone et tablette */
   html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
   #c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -468,6 +469,16 @@
     #modal{font-size:15px} #modal .mc{min-height:54px;font-size:15px} #modal .mtxt{font-size:15px;line-height:1.45}
     #list,#dir,#build,#shop,#cat,#fiche,#roomTip{font-size:14.5px}
     #notifs > :nth-child(n+3){display:none}
+    /* la fiche de la salle choisie : une bande, pas une page */
+    #hotTip,body.simple #hotTip{pointer-events:auto;left:6px;right:6px;width:auto;transform:none;padding:8px 10px;bottom:calc(78px + env(safe-area-inset-bottom))!important;max-height:46vh;overflow:auto}
+    #hotTip .mtip{display:flex;align-items:center;gap:10px} #hotTip .mtip>i{font-style:normal;font-size:26px}
+    #hotTip .mtip span{flex:1;font-size:15px;line-height:1.25} #hotTip .mtip small{display:block;font-size:12px;color:#b8ac90}
+    #hotTip .mtip button{width:40px;height:40px;border-radius:10px;border:1px solid var(--rivet,#3a3226);background:#221d16;color:var(--email,#ece4cf);font-size:18px;flex:none}
+    #hotTip:not(.full) > :not(.mtip){display:none}
+    #hotTip.full .mtip{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--rivet,#3a3226)} #hotTip.full .th{display:none!important}
+    /* les panneaux laissent voir le bunker */
+    #list,#dir,#build,#shop,#cat,#fiche{max-height:52vh!important}
+    #roomTip{max-height:40vh;overflow:auto}
     .fq-grid,.rl-grid,.cg,.gg{grid-template-columns:1fr!important}
     #catPage .sw{display:flex;overflow-x:auto;max-width:100%} #catPage .sw a{white-space:nowrap;padding:6px 10px}
     #catPage h1{font-size:34px} .fq-top input{min-width:0!important;width:100%}
@@ -5275,12 +5286,17 @@ function showHotTip(k) {
   const b = BUILD[k], cd = CARDS[k] || { role: b.info, plus: [], minus: [] }, pc = Math.round(b.pieces*TIERS[state.tier || 'std'].cost);
   const adj = ADJ.filter(r => r.a === k || r.b === k).slice(0, 2).map(r => `<span class="fx ${r.good ? 'p' : 'm'}">${r.short.replace(/^[✚✖] /, '')}</span>`).join('');
   const why = hotWhy(k), use = cd.use ? `<span class="fx n">consomme : ${cd.use.toLowerCase()}</span>` : '';
-  el.innerHTML = `<div class="th"><i>${ROOM_IC[k] || '🏗'}</i><div><h4>${b.nom}</h4><div class="role">${cd.role || b.info}</div></div></div>`
+  el.classList.remove('full');
+  el.innerHTML = `<div class="mtip"><i>${ROOM_IC[k] || '🏗'}</i><span><b>${b.nom}</b> · ${costTxt(pc)}<small>Touchez une zone verte pour la poser</small></span><button class="mtx" aria-label="Détails">ⓘ</button><button class="mcl" aria-label="Fermer">✕</button></div>`
+    + `<div class="th"><i>${ROOM_IC[k] || '🏗'}</i><div><h4>${b.nom}</h4><div class="role">${cd.role || b.info}</div></div></div>`
     + `<div class="meta"><span class="fx n">${costTxt(pc)}</span><span class="fx n">${b.n} case${b.n > 1 ? 's' : ''}</span><span class="fx n">${durTxt(k)}</span>${use}${adj}</div>`
     + `<div class="cols">${cd.plus.slice(0, 3).map(x => `<div class="p">${x}</div>`).join('') || '<div class="p">' + b.info + '</div>'}${cd.minus.slice(0, 3).map(x => `<div class="m">${x}</div>`).join('')}</div>`
     + (why ? `<div class="why">👉 ${why}</div>` : '')
     + (FUSABLE(k) ? `<div class="mu" style="font-size:12px;margin-top:6px">🔗 Posée contre une ${b.nom.toLowerCase()} déjà construite, elle fusionne : une seule grande salle, ${FUSE_PROD.has(k) ? '+15 % de production par salle ajoutée' : 'moral +1 par jour'}.</div>` : '');
   el.hidden = false;
+  const tx = el.querySelector('.mtx'), cl = el.querySelector('.mcl');
+  if (tx) tx.onclick = () => el.classList.toggle('full');
+  if (cl) cl.onclick = () => { el.hidden = true; };
 }
 
 // =====================================================================
