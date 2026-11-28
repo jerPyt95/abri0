@@ -510,6 +510,35 @@
   body.phone.phoneRun #mInstall{display:flex;align-items:center;gap:10px;position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 96px);z-index:7;padding:12px;border-radius:16px;background:#1e2a33;border:1px solid #4a86a8;box-shadow:0 10px 26px rgba(0,0,0,.6);animation:dropIn .3s}
   #mInstall>i{font-style:normal;font-size:30px} #mInstall b{display:block;font:800 15px var(--corps);color:#cfe4f0} #mInstall small{font-size:12.5px;color:#a8c0cc;line-height:1.35} #mInstall .sh{color:#fff;font-weight:700;white-space:nowrap}
   #mInstall button{width:36px;height:36px;border-radius:10px;border:1px solid #4a86a8;background:none;color:#cfe4f0;flex:none}
+  /* ===== téléphone : les fenêtres et les tiroirs, pensés pour le doigt ===== */
+  /* les événements : une feuille qui monte, titre fixe, choix en grandes cartes */
+  body.phone #modal{padding:0 0 calc(env(safe-area-inset-bottom) + 14px)!important;max-height:88vh!important;overflow-y:auto!important;border-radius:22px 22px 0 0!important;background:linear-gradient(180deg,#27312c,#191e1b)!important;border:1px solid #3d4a43!important;border-bottom:none!important;box-shadow:0 -18px 40px rgba(0,0,0,.7)!important;animation:sheetUp .25s ease-out;z-index:9!important}
+  body.phone #modal::before{content:'';display:block;width:44px;height:5px;border-radius:3px;background:#5a665f;margin:9px auto 0}
+  body.phone #modal .mhd{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:12px 18px 12px;background:#27312c;border-bottom:1px solid #34403a;margin:0}
+  body.phone #modal .mic{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%;background:#1c2320;border:1px solid #45524b;font-size:24px!important}
+  body.phone #modal h2{margin:0;font:800 25px/1.05 var(--stencil,Georgia)!important;color:var(--email,#ece4cf)}
+  body.phone #modal .mtxt{padding:14px 18px 4px;font-size:16px!important;line-height:1.5;color:#e2d8c0} body.phone #modal .mtxt p{margin:0 0 8px}
+  body.phone #modal .mch{display:grid!important;gap:10px;padding:10px 14px 0;grid-template-columns:1fr!important}
+  body.phone #modal button.mc{display:grid!important;grid-template-columns:34px 1fr;column-gap:12px;align-items:start;text-align:left;width:100%;min-height:64px;padding:12px 14px!important;border-radius:16px!important;background:#2b3530!important;border:1px solid #47554d!important;color:var(--email,#ece4cf);font-size:15px!important}
+  body.phone #modal button.mc .gi{grid-row:1/4;font-size:26px!important;line-height:1.1}
+  body.phone #modal button.mc b{font:800 16.5px/1.25 var(--corps)!important}
+  body.phone #modal button.mc .fxs{grid-column:2;display:flex;flex-wrap:wrap;gap:5px;margin-top:6px} body.phone #modal button.mc .fx{font:700 13px/1.3 var(--corps)!important;padding:4px 10px;white-space:normal!important;max-width:100%;border-radius:10px} body.phone .fx{white-space:normal!important}
+  body.phone #modal button.mc:not([disabled]):active{background:#36433c!important} body.phone #modal button.mc[disabled]{opacity:.45}
+  body.phone #modal button.mc small{grid-column:2;font-size:13px!important;color:#b8ac90;margin-top:2px}
+  /* les tiroirs : des lignes qu'on touche, des sections qui se déplient en grand */
+  body.phone :is(#shop,#dir,#list,#cat,#fiche,#build,.msheet) details>summary{display:flex;align-items:center;gap:8px;min-height:50px;padding:6px 4px;font:800 16px var(--corps)!important;letter-spacing:.02em;border-bottom:1px solid #2e3632;list-style:none;cursor:pointer}
+  body.phone :is(#shop,#dir,#list,#cat,#fiche,#build,.msheet) details>summary::-webkit-details-marker{display:none}
+  body.phone :is(#shop,#dir,#list,#cat,#fiche,#build,.msheet) details>summary::after{content:'⌄';margin-left:auto;color:#8a8070;font-size:18px;transition:transform .2s} body.phone :is(#shop,#dir,#list) details[open]>summary::after{transform:rotate(180deg)}
+  body.phone :is(#shop,#dir,#list,#cat,#fiche,#build,.msheet) details[open]{padding-bottom:10px}
+  body.phone :is(#shop,#dir,#list,#cat,#fiche,#build,.msheet) :is(button,.vbtn,select){min-height:44px;padding:8px 14px;border-radius:12px;font-size:14.5px!important}
+  body.phone :is(#shop,#dir,#list,#cat,#fiche,#build,.msheet) :is(input[type=range]){height:32px}
+  body.phone :is(#shop,#dir,#list,#cat,#fiche,#build,.msheet) .row{min-height:40px;align-items:center;gap:8px;flex-wrap:wrap}
+  body.phone :is(#shop,#dir,#list) .cand{padding:12px!important;border-radius:14px!important;margin:8px 0!important}
+  body.phone :is(#shop,#dir,#list) .cand .act{gap:8px!important} body.phone :is(#shop,#dir,#list) .cand .act button{flex:1}
+  body.phone #dir table{display:block;overflow-x:auto;max-width:100%}
+  body.phone #cat #catGrid{grid-template-columns:1fr!important}
+  body.phone #people > *{min-height:52px}
+  body.phone #roomTip{font-size:14.5px!important;padding:12px 14px!important;border-radius:14px!important}
   /* téléphone et tablette */
   html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
   #c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -6459,6 +6488,7 @@ function phoneRender() {
   const act = sheetOpen('hot') || (sheetOpen('build')) ? 'hot' : sheetOpen('list') || sheetOpen('shop') ? 'people' : sheetOpen('dir') ? 'dir' : sheetOpen('mAlerts') ? 'mAlerts' : sheetOpen('mMore') ? 'mMore' : '';
   document.querySelectorAll('#mtab [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === act));
   document.body.classList.toggle('sheetOpen', Object.keys(SHEETS).some(sheetOpen) || !!state.modal);
+  for (const el of document.querySelectorAll(SHEET_SEL)) if (!el.hidden && el.offsetParent !== null) fontFloor(el);
   const pb = document.querySelector('#mtab [data-tab="people"]'); pb.querySelector('i').textContent = AV() ? '💰' : '👥'; pb.querySelector('span').textContent = AV() ? 'Préparatifs' : 'Habitants';
   const bd = document.querySelector('#mtab [data-tab="mAlerts"] .bdg'); bd.hidden = !notifUnread; bd.textContent = notifUnread > 9 ? '9+' : notifUnread;
   // la bande de pose
@@ -6533,6 +6563,23 @@ function phoneFirstRun() {
 }
 setTimeout(() => { if ($('mtop')) thumbInit(); }, 50);
 setInterval(() => { if (!document.getElementById('mHelp') && !document.getElementById('mInstall') && $('intro').hidden && !phoneFirstRun.done) { phoneFirstRun.done = true; setTimeout(phoneFirstRun, 1500); } }, 1000);
+
+// --- téléphone : aucun texte trop petit dans les tiroirs et les fenêtres (les panneaux viennent de l'ordinateur)
+const SHEET_SEL = '#shop,#dir,#list,#cat,#fiche,#build,#modal,.msheet,#roomTip,#hotTip,#hot,#laws,#map,#rad';
+function fontFloor(root) {
+  for (const e of root.querySelectorAll('*')) {
+    if (e.dataset.ff || e.closest('svg') || e.tagName === 'BR') continue; e.dataset.ff = '1';
+    const f = parseFloat(getComputedStyle(e).fontSize);
+    if (f && f < 13) e.style.fontSize = (e.tagName === 'BUTTON' ? 14.5 : f < 11.5 ? 13 : 13.5) + 'px';
+  }
+}
+{ const pend = new Set(); let sched = false;
+  new MutationObserver(ms => {
+    if (!document.body.classList.contains('phone')) return;
+    for (const m of ms) { const t = m.target.nodeType === 1 ? m.target : m.target.parentElement; const sh = t && t.closest(SHEET_SEL); if (sh) pend.add(sh); }
+    if (pend.size && !sched) { sched = true; requestAnimationFrame(() => { sched = false; for (const r of pend) fontFloor(r); pend.clear(); }); }
+  }).observe(document.body, { childList: true, subtree: true });
+}
 
 // =====================================================================
 const dArc = (a0, a1, r) => { const pt = a => [43 + r*Math.cos(Math.PI*(1 - a)), 42 - r*Math.sin(Math.PI*(1 - a))]; const [x0, y0] = pt(a0), [x1, y1] = pt(a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
