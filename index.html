@@ -427,6 +427,50 @@
   #hot .mn,#hot .mr{display:none}
   button,.vbtn,a{touch-action:manipulation}
   #hotTip .mtip{display:none}
+  /* ===== interface du téléphone ===== */
+  #mtop,#mtab,#mzoom,#mPose,.msheet{display:none}
+  body.phone.phoneRun #mtop{display:block;position:fixed;left:0;right:0;top:0;z-index:7;padding:calc(env(safe-area-inset-top) + 6px) 10px 6px;background:linear-gradient(180deg,rgba(16,19,17,.97),rgba(16,19,17,.9));border-bottom:1px solid #0b0d0c;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  #mtop .r1{display:flex;align-items:center;gap:8px}
+  #mPlay{width:44px;height:44px;border-radius:50%;border:none;background:var(--ambre,#f2a531);color:#14110c;font:800 16px var(--corps);flex:none;box-shadow:0 0 0 3px rgba(242,165,49,.25)}
+  #mPlay.paused{background:#3a4640;color:var(--ambre,#f2a531);box-shadow:0 0 0 3px rgba(242,165,49,.5);animation:clign 1.4s steps(2) infinite}
+  #mtop .clk{flex:1;min-width:0;line-height:1} #mtop .clk b{display:block;font:800 21px/1 var(--stencil,Georgia);color:var(--ambre,#f2a531);white-space:nowrap} #mtop .clk small{font:700 12px var(--corps);color:#b8ac90;letter-spacing:.06em}
+  #mSpd{height:36px;min-width:52px;border-radius:18px;border:1px solid #4a5650;background:#262e2a;color:var(--email,#ece4cf);font:800 13px var(--corps);flex:none} #mSpd.dim{opacity:.5}
+  #mMoney{font:800 14px var(--corps);color:var(--email,#ece4cf);white-space:nowrap} #mMoney:empty{display:none}
+  #mtop .r2{display:flex;gap:5px;margin-top:6px;overflow-x:auto;scrollbar-width:none} #mtop .r2::-webkit-scrollbar{display:none}
+  .mg{flex:none;display:flex;align-items:center;gap:4px;padding:3px 9px 3px 7px;border-radius:999px;background:#222a26;border:1px solid #34403a;font:700 13px var(--corps);color:var(--email,#ece4cf);white-space:nowrap} .mg i{font-style:normal;font-size:13px}
+  .mg.warn{border-color:#d8902a;color:#f2c46a} .mg.crit{border-color:#d9452b;background:#3a1a14;color:#ffb0a0;animation:clign 1.2s steps(2) infinite} .mg.more{color:#8a8070}
+  body.phone #hud{display:none!important} body.phone.hudOpen #hud{display:flex!important;flex-wrap:wrap!important;position:fixed;top:calc(env(safe-area-inset-top) + 98px)!important;left:6px!important;right:6px!important;max-width:none;z-index:7;overflow:visible} body.phone.hudOpen #hud #clock,body.phone.hudOpen #hud #speed,body.phone.hudOpen #hud #saveInfo{display:none}
+  body.phone.hudOpen #res{flex-wrap:wrap!important;justify-content:center} body.phone.hudOpen .dial .l{display:block}
+  /* les cinq touches */
+  body.phone.phoneRun #mtab{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:8;padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);background:linear-gradient(180deg,#1c2220,#121513);border-top:1px solid #3a4640;box-shadow:0 -8px 22px rgba(0,0,0,.5)}
+  #mtab button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;border:none;border-radius:12px;background:none;color:#a8a090;font:700 11px var(--corps)} #mtab button i{font-style:normal;font-size:23px;line-height:1.1;filter:grayscale(.6)}
+  #mtab button.on{background:#2c3430;color:var(--ambre,#f2a531)} #mtab button.on i{filter:none}
+  #mtab .bdg{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:9px;background:#d9452b;color:#fff;font:800 11px/18px var(--corps);font-style:normal;padding:0 4px}
+  body.phone.phoneRun #mzoom{display:flex;flex-direction:column;gap:8px;position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:6}
+  #mzoom button{width:46px;height:46px;border-radius:50%;border:1px solid #0b0d0c;background:rgba(38,46,42,.92);color:var(--email,#ece4cf);font:800 22px var(--corps);box-shadow:0 4px 12px rgba(0,0,0,.5)}
+  /* la bande de pose, en haut */
+  body.phone.phoneRun #mPose:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 100px);z-index:7;padding:8px 8px 8px 12px;border-radius:14px;background:rgba(40,34,20,.96);border:1px solid var(--ambre,#f2a531);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+  #mPose>i{font-style:normal;font-size:26px} #mPose span{flex:1;min-width:0;font-size:15px;line-height:1.2;color:var(--email,#ece4cf)} #mPose small{display:block;font-size:12px;color:#d8c49a}
+  #mPose button{height:40px;border-radius:10px;border:1px solid #0b0d0c;font:800 14px var(--corps)} #mPose .pi{width:40px;background:#2a2418;color:var(--email,#ece4cf)} #mPose .px{padding:0 12px;background:#6a3a2a;color:#fff}
+  /* les tiroirs : panneaux, liste des salles, fenêtres */
+  body.phone #list,body.phone #dir,body.phone #shop,body.phone #cat,body.phone #fiche,body.phone #build,body.phone .msheet:not([hidden]),body.phone.hotOpen #hot:not([hidden]){position:fixed!important;display:block;left:0!important;right:0!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 66px)!important;width:auto!important;max-width:none!important;max-height:62vh!important;overflow:auto!important;border-radius:18px 18px 0 0!important;padding:26px 14px 14px!important;z-index:7!important;transform:none!important;box-shadow:0 -14px 30px rgba(0,0,0,.6)!important;background:linear-gradient(180deg,#232b27,#181d1a)!important;border:1px solid #3a4640!important;border-bottom:none!important;animation:sheetUp .22s ease-out}
+  body.phone #list[hidden],body.phone #dir[hidden],body.phone #shop[hidden],body.phone #cat[hidden],body.phone #fiche[hidden],body.phone #build[hidden]{display:none!important}
+  body.phone #list::before,body.phone #dir::before,body.phone #shop::before,body.phone #cat::before,body.phone #fiche::before,body.phone #build::before,body.phone .msheet::before,body.phone.hotOpen #hot::before{content:'';position:absolute;top:9px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#5a665f}
+  @keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  body.phone.hotOpen #hot:not([hidden]){display:grid!important}
+  .msheet h3{margin:0 0 10px;font:800 22px var(--stencil,Georgia);color:var(--ambre,#f2a531)}
+  .mal{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px solid #2e3632;font-size:14px;color:#ddd2b8} .mal i{font-style:normal;font-size:18px} .mal small{display:block;font-size:11.5px;color:#8a8070;margin-top:2px} .mal.al span{color:#ffc8b8}
+  .mal-now{margin-bottom:8px;border:1px solid #6a2a1a;border-radius:10px;padding:2px 8px;background:rgba(217,69,43,.08)}
+  #mMoreList button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 6px;border:none;border-bottom:1px solid #2e3632;background:none;color:var(--email,#ece4cf);text-align:left} #mMoreList i{font-style:normal;font-size:24px;width:32px;text-align:center}
+  #mMoreList b{display:block;font:700 15px var(--corps)} #mMoreList small{font-size:12px;color:#a89a80}
+  /* ce que le téléphone n'affiche plus */
+  body.phone #mbar,body.phone #dock,body.phone #toast{display:none!important}
+  body.phone #hotTip:not(.full){display:none!important}
+  body.phone #hotTip.full{position:fixed;left:8px!important;right:8px;top:calc(env(safe-area-inset-top) + 160px)!important;bottom:auto!important;max-height:55vh;overflow:auto;z-index:8}
+  body.phone #nextStep{top:calc(env(safe-area-inset-top) + 100px)!important;bottom:auto!important}
+  body.phone #notifs{top:calc(env(safe-area-inset-top) + 100px)!important;bottom:auto!important;left:8px!important;right:8px!important;width:auto;flex-direction:column} body.phone #notifs > :nth-child(n+2){display:none}
+  body.phone.hudOpen #notifs,body.phone.hudOpen #nextStep,body.phone #mPose:not([hidden]) ~ #notifs{display:none}
+  body.phone #modal{top:auto!important;bottom:0!important;left:0!important;transform:none!important;width:100vw!important;max-height:86vh;border-radius:18px 18px 0 0;padding-bottom:calc(env(safe-area-inset-bottom) + 16px)!important}
   /* téléphone et tablette */
   html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
   #c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -5178,8 +5222,10 @@ function drawBadges(now) {
 }
 // --- les notifications, en bas à gauche
 const NOTIF_IC = [[/panne/i, '⚙️'], [/réparé|construit|terminé|posée/i, '✅'], [/décès|mort|†/i, '🕯️'], [/naissance|bébé/i, '👶'], [/couple/i, '💞'], [/pas assez|impossible|manque/i, '🚫'], [/recherche|trouvé/i, '🔬'], [/guéri|sauvé/i, '✚'], [/vivres|rations/i, '🍞'], [/eau/i, '💧'], [/carburant/i, '⛽'], [/courant|électricité/i, '⚡']];
+const NOTIF_LOG = []; let notifUnread = 0;
 function notify(txt, kind, ic, key) {
   const box = $('notifs'); if (!box || !txt) return;
+  if (!NOTIF_LOG.length || NOTIF_LOG[0].txt !== txt) { NOTIF_LOG.unshift({ txt, kind, ic: ic || pickIcon(txt, NOTIF_IC, '📢'), when: AV() ? `Avant · jour ${state.av.day}` : `Jour ${state.day} · ${String(Math.floor((state.min % 1440)/60)).padStart(2, '0')} h` }); NOTIF_LOG.length = Math.min(NOTIF_LOG.length, 40); if (kind === 'al') notifUnread++; }
   if (!key && [...box.querySelectorAll('.ntf span')].some(x => x.textContent.endsWith(txt))) return;   // déjà affichée
   if (key) { const old = box.querySelector(`[data-key="${key}"]`); if (old) old.remove(); }
   const el = document.createElement('div'); el.className = 'ntf ' + (kind || ''); if (key) el.dataset.key = key;
@@ -6299,6 +6345,99 @@ function stepR5(dm) {
 }
 
 // =====================================================================
+//  Interface du téléphone (28/11) : une plaque d'état en haut, cinq touches en bas, des tiroirs qui montent
+// =====================================================================
+const PHONE_UI = () => PHONE || innerWidth < 760;
+const SHEETS = { hot: () => document.body.classList.remove('hotOpen'), list: () => toggleList(), dir: () => toggleDir(), shop: () => toggleShop(), cat: () => { $('cat').hidden = true; },
+  fiche: () => { select(null); leaveRoom(); $('fiche').hidden = true; }, build: () => toggleBuild(), mAlerts: () => { $('mAlerts').hidden = true; }, mMore: () => { $('mMore').hidden = true; } };
+const sheetOpen = id => id === 'hot' ? document.body.classList.contains('hotOpen') : !!$(id) && !$(id).hidden;
+function closeSheets(except) { for (const id in SHEETS) if (id !== except && sheetOpen(id)) SHEETS[id](); }
+function phoneInit() {
+  document.body.classList.toggle('phone', PHONE_UI());
+  const top = document.createElement('div'); top.id = 'mtop';
+  top.innerHTML = `<div class="r1"><button id="mPlay" aria-label="Pause ou reprise"></button><div class="clk"><b id="mDay"></b><small id="mPhase"></small></div><button id="mSpd" aria-label="Vitesse"></button><span id="mMoney"></span></div><div class="r2" id="mGauges" role="button" aria-label="Toutes les jauges"></div>`;
+  document.body.appendChild(top);
+  const pose = document.createElement('div'); pose.id = 'mPose'; pose.hidden = true; document.body.appendChild(pose);
+  const tab = document.createElement('nav'); tab.id = 'mtab';
+  tab.innerHTML = [['hot', '🏗', 'Construire'], ['people', '👥', 'Habitants'], ['dir', '📋', 'Bureau'], ['mAlerts', '🔔', 'Alertes'], ['mMore', '☰', 'Plus']].map(([k, i, t]) => `<button data-tab="${k}"><i>${i}</i><span>${t}</span><em class="bdg" hidden></em></button>`).join('');
+  document.body.appendChild(tab);
+  const z = document.createElement('div'); z.id = 'mzoom'; z.innerHTML = '<button data-z="1.35" aria-label="Zoomer">＋</button><button data-z="0.74" aria-label="Dézoomer">－</button>'; document.body.appendChild(z);
+  for (const [id, h] of [['mAlerts', '<h3>Alertes et nouvelles</h3><div id="mAlertList"></div>'], ['mMore', '<h3>Plus</h3><div id="mMoreList"></div>']]) { const d = document.createElement('div'); d.id = id; d.className = 'pnl msheet'; d.hidden = true; d.innerHTML = h; document.body.appendChild(d); }
+  $('mPlay').onclick = () => setSpeed(state.speed ? 0 : (state.lastSpeed || 1));
+  $('mSpd').onclick = () => { const L = [1, 5, 20], i = L.indexOf(state.speed || state.lastSpeed || 1); setSpeed(L[(i + 1) % L.length]); state.lastSpeed = state.speed; };
+  $('mGauges').onclick = () => document.body.classList.toggle('hudOpen');
+  z.querySelectorAll('[data-z]').forEach(b => b.onclick = () => zoomBy(+b.dataset.z));
+  tab.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => phoneTab(b.dataset.tab));
+  // un tiroir se ferme en le tirant vers le bas par sa poignée
+  let sw = null;
+  document.addEventListener('touchstart', e => { const sh = e.target.closest('.msheet, #list, #dir, #shop, #cat, #fiche, #build, #hot'); if (!sh || !document.body.classList.contains('phone')) return; const r = sh.getBoundingClientRect(), y = e.touches[0].clientY; if (y - r.top < 22) sw = { sh, y }; }, { passive: true });
+  document.addEventListener('touchend', e => { if (!sw) return; const dy = e.changedTouches[0].clientY - sw.y, id = sw.sh.id; sw = null; if (dy > 50 || Math.abs(dy) < 6) { if (SHEETS[id]) SHEETS[id](); phoneRender(); } }, { passive: true });
+  addEventListener('resize', () => document.body.classList.toggle('phone', PHONE_UI()));
+}
+function phoneTab(k) {
+  if (k === 'people') k = AV() ? 'shop' : 'list';
+  const was = sheetOpen(k); closeSheets();
+  if (!was) {
+    if (k === 'hot') { if (SIMPLE()) { document.body.classList.add('hotOpen'); renderHot(); } else if (!state.build) toggleBuild(); }
+    else if (k === 'list') toggleList(); else if (k === 'dir') toggleDir(); else if (k === 'shop') toggleShop();
+    else if (k === 'mAlerts') { $('mAlerts').hidden = false; notifUnread = 0; renderAlerts(); }
+    else if (k === 'mMore') { $('mMore').hidden = false; renderMore(); }
+  }
+  phoneRender();
+}
+function renderAlerts() {
+  const live = SIMPLE() && !AV() && typeof simpleAlerts === 'function' ? simpleAlerts() : [];
+  $('mAlertList').innerHTML = (live.length ? `<div class="mal-now">${live.slice(0, 4).map(a => `<div class="mal al"><i>⚠</i><span>${a.t}</span></div>`).join('')}</div>` : '')
+    + (NOTIF_LOG.length ? NOTIF_LOG.map(n => `<div class="mal ${n.kind || ''}"><i>${n.ic}</i><span>${n.txt}<small>${n.when}</small></span></div>`).join('') : '<p class="mu">Rien pour l’instant.</p>');
+}
+function renderMore() {
+  const items = [['📖', 'Toutes les salles', 'Le catalogue complet, par famille', () => { closeSheets(); openCatalog(); }],
+    ['🗂', 'Catalogue détaillé', 'Tableau triable des salles', () => { location.hash = '#catalogue'; }], ['🕸', 'Logiques du jeu', 'Qui pèse sur quoi', () => { location.hash = '#logiques'; }],
+    ['❓', 'Questions fréquentes', 'Eau, moral, zombies…', () => { location.hash = '#faq'; }], ['🌍', 'Réalisme', 'Ce qui se passe dans un vrai abri', () => { location.hash = '#realisme'; }],
+    ...(!AV() ? [['🌬', 'L’air du bunker', 'CO₂, chaleur, ventilation', () => { closeSheets(); openAir(); }]] : []),
+    ...(!AV() && !ZED() ? [['☢', 'Horloge des retombées', 'Quand sortir', () => { closeSheets(); openRadClock(); }]] : []),
+    ['📸', 'Photo du bunker', 'Enregistrer une image', () => { closeSheets(); snapShot(); }],
+    [SIMPLE() ? '🛠' : '🎚', SIMPLE() ? 'Passer en mode expert' : 'Revenir au mode simple', SIMPLE() ? 'Tous les réglages' : 'L’essentiel seulement', () => { closeSheets(); setMode(!SIMPLE()); }],
+    ['⌂', 'Accueil', 'Vos parties, nouvelle partie', () => { closeSheets(); $('homeBtn').click(); }]];
+  const el = $('mMoreList'); el.innerHTML = items.map(([i, t, d], n) => `<button data-m="${n}"><i>${i}</i><span><b>${t}</b><small>${d}</small></span></button>`).join('');
+  el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => items[+b.dataset.m][3]());
+}
+function phoneRender() {
+  if (!$('mtop')) return;
+  const run = $('intro').hidden && !state.over;
+  document.body.classList.toggle('phoneRun', run);
+  if (!run) return;
+  $('mPlay').textContent = state.speed ? '❚❚' : '▶'; $('mPlay').classList.toggle('paused', !state.speed);
+  const sp = state.speed || state.lastSpeed || 1; $('mSpd').textContent = sp >= 20 ? '▶▶▶' : sp >= 5 ? '▶▶' : '▶'; $('mSpd').classList.toggle('dim', !state.speed);
+  const c = $('clock'); $('mDay').textContent = AV() ? `Avant · jour ${state.av.day}` : `Jour ${state.day}`;
+  $('mPhase').textContent = `${String(Math.floor((state.min % 1440)/60)).padStart(2, '0')}:${String(Math.floor(state.min % 60)).padStart(2, '0')}`;
+  $('mMoney').textContent = AV() ? fmtEur(state.money) : '';
+  const CT = { kPop: '👥', kRad: ZED() ? '🧟' : '☢', kLeg: '⚖', kSci: '🔬' };
+  $('mGauges').innerHTML = [...$('res').children].map(d => {   // toutes les jauges du pupitre, en pastilles
+    let ic = '', t = '';
+    if (d.classList.contains('dial')) { const x = d.querySelector('svg text'); ic = x ? x.textContent : ''; t = (d.querySelector('.v') || {}).textContent || ''; }
+    else if (d.classList.contains('kpi')) { ic = (d.querySelector('i') || {}).textContent || ''; t = (d.querySelector('b') || {}).textContent || ''; }
+    else if (d.classList.contains('ctr')) { ic = CT[d.id] || ''; t = (d.querySelector('b') || {}).textContent || ''; }
+    if (!t.trim() || d.id === 'kMoney') return '';
+    return `<span class="mg ${d.classList.contains('crit') ? 'crit' : d.classList.contains('warn') ? 'warn' : ''}"><i>${ic}</i>${t.trim()}</span>`; }).join('') + '<span class="mg more">⌄</span>';
+  // la touche active, les pastilles
+  const act = sheetOpen('hot') || (sheetOpen('build')) ? 'hot' : sheetOpen('list') || sheetOpen('shop') ? 'people' : sheetOpen('dir') ? 'dir' : sheetOpen('mAlerts') ? 'mAlerts' : sheetOpen('mMore') ? 'mMore' : '';
+  document.querySelectorAll('#mtab [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === act));
+  const pb = document.querySelector('#mtab [data-tab="people"]'); pb.querySelector('i').textContent = AV() ? '💰' : '👥'; pb.querySelector('span').textContent = AV() ? 'Préparatifs' : 'Habitants';
+  const bd = document.querySelector('#mtab [data-tab="mAlerts"] .bdg'); bd.hidden = !notifUnread; bd.textContent = notifUnread > 9 ? '9+' : notifUnread;
+  // la bande de pose
+  const pose = $('mPose');
+  if (state.build && BUILD[state.tool] && state.view === 'side') {
+    const b = BUILD[state.tool], k = state.tool + state.tier;
+    if (pose.dataset.k !== k) { pose.dataset.k = k; pose.innerHTML = `<i>${ROOM_IC[state.tool] || '🏗'}</i><span><b>${b.nom}</b> · ${costTxt(Math.round(b.pieces*TIERS[state.tier || 'std'].cost))}<small>Touchez une zone verte pour la poser</small></span><button class="pi" aria-label="Détails">ⓘ</button><button class="px">Annuler</button>`;
+      pose.querySelector('.pi').onclick = () => { showHotTip(state.tool); $('hotTip').classList.add('full'); };
+      pose.querySelector('.px').onclick = () => { if (state.build) toggleBuild(); $('hotTip').hidden = true; phoneRender(); }; }
+    pose.hidden = false;
+  } else { pose.hidden = true; pose.dataset.k = ''; }
+}
+setTimeout(() => { phoneInit(); phoneRender(); }, 0);
+
+// =====================================================================
 const dArc = (a0, a1, r) => { const pt = a => [43 + r*Math.cos(Math.PI*(1 - a)), 42 - r*Math.sin(Math.PI*(1 - a))]; const [x0, y0] = pt(a0), [x1, y1] = pt(a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
 const DIAL_TICKS = Array.from({ length: 11 }, (_, k) => { const a = Math.PI*(1 - k/10), r0 = k % 5 ? 28 : 25; return `<line x1="${(43 + r0*Math.cos(a)).toFixed(1)}" y1="${(42 - r0*Math.sin(a)).toFixed(1)}" x2="${(43 + 31.5*Math.cos(a)).toFixed(1)}" y2="${(42 - 31.5*Math.sin(a)).toFixed(1)}" stroke="#2a2a22" stroke-width="${k % 5 ? 1 : 1.6}"/>`; }).join('');
 function dialHtml(id, ic, lab, frac, txt, cls, tip) {   // un cadran à aiguille : zone rouge, zone orange, voyant
@@ -6840,7 +6979,7 @@ function frame(now) {
   clampCam();
   step(dt); render(now);
   { const c = $('c'), on = (state.shakeUntil || 0) > now; c.style.transform = on ? `translate(${(Math.random() - 0.5)*2*state.shakeAmp}px,${(Math.random() - 0.5)*2*state.shakeAmp}px)` : ''; }   // secousse d'une bombe
-  uiT -= dt; if (uiT <= 0) { uiT = 0.25; updateUI(); }
+  uiT -= dt; if (uiT <= 0) { uiT = 0.25; updateUI(); if (document.body.classList.contains('phone')) phoneRender(); }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
