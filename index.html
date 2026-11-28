@@ -449,12 +449,14 @@
   body.phone.phoneRun #mzoom{display:flex;flex-direction:column;gap:8px;position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:6}
   #mzoom button{width:46px;height:46px;border-radius:50%;border:1px solid #0b0d0c;background:rgba(38,46,42,.92);color:var(--email,#ece4cf);font:800 22px var(--corps);box-shadow:0 4px 12px rgba(0,0,0,.5)}
   /* la bande de pose : en bas, juste au-dessus des cinq touches, pour ne jamais couvrir le premier niveau ; lecture et zoom montent d'un cran */
-  body.phone.phoneRun #mPose:not([hidden]){display:flex;align-items:center;gap:10px;position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 72px);min-height:56px;box-sizing:border-box;z-index:7;padding:8px 8px 8px 12px;border-radius:14px;background:rgba(40,34,20,.96);border:1px solid var(--ambre,#f2a531);box-shadow:0 8px 20px rgba(0,0,0,.5)}
-  #mPose>i{font-style:normal;font-size:26px} #mPose span{flex:1;min-width:0;font-size:15px;line-height:1.2;color:var(--email,#ece4cf)} #mPose small{display:block;font-size:12px;color:#d8c49a}
-  #mPose span,#mPose small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  body.phone.phoneRun #mPose:not([hidden]) ~ #mthumb,body.phone.phoneRun #mPose:not([hidden]) ~ #mzoom{bottom:calc(env(safe-area-inset-bottom) + 138px)}
-  body.phone.phoneRun #mPose:not([hidden]) ~ #mfocus,body.phone.building #notifs{display:none!important}
-  #mPose button{height:44px;border-radius:10px;border:1px solid #0b0d0c;font:800 14px var(--corps)} #mPose .pi{width:44px;background:#2a2418;color:var(--email,#ece4cf)} #mPose .px{padding:0 12px;background:#6a3a2a;color:#fff}
+  /* pas de barre : on touche une zone, et « Confirmer » apparaît collé à cette zone (il la suit quand la vue bouge) ; la touche Construire devient Annuler */
+  body.phone.phoneRun #mPose:not([hidden]){display:flex;align-items:stretch;gap:6px;position:fixed;left:0;top:0;z-index:6;max-width:calc(100vw - 16px);will-change:transform;animation:fadeIn .15s}
+  #mPose button{min-height:48px;border-radius:14px;border:1px solid #0b0d0c;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+  #mPose .pc{padding:6px 16px;background:linear-gradient(180deg,#8fd98f,#5cb85c);color:#0c1a0c;text-align:left;white-space:nowrap} #mPose .pc b{display:block;font:800 16px var(--corps)} #mPose .pc small{display:block;font:700 12.5px var(--corps);color:#143a14}
+  #mPose .px{width:48px;flex:none;background:rgba(38,46,42,.96);color:var(--email,#ece4cf);font:800 16px var(--corps)}
+  #mPose .pw{display:block;padding:10px 14px;border-radius:14px;background:rgba(58,26,20,.96);border:1px solid #d9452b;color:#ffd0c4;font:700 14px/1.3 var(--corps);box-shadow:0 8px 20px rgba(0,0,0,.6)}
+  body.phone.building #mfocus,body.phone.building #notifs,body.phone.building #nextStep{display:none!important}
+  #mtab button.cancel{background:#4a2418;color:#ffd0c4} #mtab button.cancel i{filter:none}
   /* les tiroirs : panneaux, liste des salles, fenêtres */
   body.phone #list,body.phone #dir,body.phone #shop,body.phone #cat,body.phone #fiche,body.phone #build,body.phone .msheet:not([hidden]),body.phone.hotOpen #hot:not([hidden]){position:fixed!important;display:block;left:0!important;right:0!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 66px)!important;width:auto!important;max-width:none!important;max-height:62vh!important;overflow:auto!important;border-radius:18px 18px 0 0!important;padding:26px 14px 14px!important;z-index:7!important;transform:none!important;box-shadow:0 -14px 30px rgba(0,0,0,.6)!important;background:linear-gradient(180deg,#232b27,#181d1a)!important;border:1px solid #3a4640!important;border-bottom:none!important;animation:sheetUp .22s ease-out}
   body.phone #list[hidden],body.phone #dir[hidden],body.phone #shop[hidden],body.phone #cat[hidden],body.phone #fiche[hidden],body.phone #build[hidden]{display:none!important}
@@ -6480,6 +6482,7 @@ function phoneInit() {
 }
 function phoneTab(k) {
   if (k === 'people') k = AV() ? 'shop' : 'list';
+  if (k === 'hot' && state.build && state.view === 'side') { toggleBuild(); document.body.classList.remove('hotOpen', 'building'); $('hotTip').hidden = true; POSE = null; state.hover3 = null; phoneRender(); return; }   // la touche est devenue Annuler
   const was = sheetOpen(k); closeSheets();
   if (!was) {
     if (k === 'hot') { if (SIMPLE()) { document.body.classList.add('hotOpen'); renderHot(); } else if (!state.build) toggleBuild(); }
@@ -6532,15 +6535,42 @@ function phoneRender() {
   if (state.view === 'side') visitRender();
   const pb = document.querySelector('#mtab [data-tab="people"]'); pb.querySelector('i').textContent = AV() ? '💰' : '👥'; pb.querySelector('span').textContent = AV() ? 'Préparatifs' : 'Habitants';
   const bd = document.querySelector('#mtab [data-tab="mAlerts"] .bdg'); bd.hidden = !notifUnread; bd.textContent = notifUnread > 9 ? '9+' : notifUnread;
-  // la bande de pose
-  const pose = $('mPose');
-  if (state.build && BUILD[state.tool] && state.view === 'side') {
-    const b = BUILD[state.tool], k = state.tool + state.tier;
-    if (pose.dataset.k !== k) { pose.dataset.k = k; pose.innerHTML = `<i>${ROOM_IC[state.tool] || '🏗'}</i><span><b>${b.nom}</b> · ${costTxt(Math.round(b.pieces*TIERS[state.tier || 'std'].cost))}<small>Touchez une zone verte</small></span><button class="pi" aria-label="Détails">ⓘ</button><button class="px">Annuler</button>`;
-      pose.querySelector('.pi').onclick = () => { showHotTip(state.tool); $('hotTip').classList.add('full'); };
-      pose.querySelector('.px').onclick = () => { if (state.build) toggleBuild(); $('hotTip').hidden = true; phoneRender(); }; }
-    pose.hidden = false;
-  } else { pose.hidden = true; pose.dataset.k = ''; }
+  // pendant une pose : aucune barre. La touche Construire devient Annuler, et la zone touchée porte son « Confirmer ».
+  const hb = document.querySelector('#mtab [data-tab="hot"]'), posing = !!state.build && state.view === 'side';
+  hb.classList.toggle('cancel', posing); hb.querySelector('i').textContent = posing ? (ROOM_IC[state.tool] || '✕') : '🏗'; hb.querySelector('span').textContent = posing ? (posePick.done ? 'Terminé' : 'Annuler') : 'Construire'; if (!posing) posePick.done = false;
+  clampCam.pad = [$('mtop').offsetHeight, $('mtab').offsetHeight + 76];   // la vue peut glisser assez pour sortir le premier et le dernier niveau de sous la plaque d'état et les touches
+  const pose = $('mPose'); if (!posing) POSE = null;
+  if (POSE) {
+    if (pose.dataset.k !== POSE.key) { pose.dataset.k = POSE.key;
+      pose.innerHTML = POSE.ok ? `<button class="pc"><b>✓ Confirmer</b><small>${POSE.txt}</small></button><button class="px" aria-label="Choisir un autre emplacement">✕</button>` : `<span class="pw">${POSE.txt}</span>`;
+      const c = pose.querySelector('.pc'), x = pose.querySelector('.px');
+      if (c) c.onclick = () => { const P = POSE; if (!P) return; POSE = null; posePick.done = true; clickAt((P.w[0] - camX)*Z, (P.w[1] - camY)*Z); state.hover3 = null; if (navigator.vibrate) navigator.vibrate(12); phoneRender(); };
+      if (x) x.onclick = () => { POSE = null; state.hover3 = null; phoneRender(); };
+      else pose.onclick = () => { POSE = null; state.hover3 = null; pose.onclick = null; phoneRender(); }; }
+    pose.hidden = false; posePlace();
+  } else { pose.hidden = true; pose.dataset.k = ''; pose.onclick = null; }
+}
+// --- la pose au doigt : un premier toucher choisit l'emplacement et montre ce qu'il coûte, « Confirmer » le pose
+let POSE = null;
+function posePick(x, y) {
+  if (!BUILD[state.tool] || DOOR_KINDS[state.tool] || state.tool === 'dig' || state.view !== 'side') { clickAt(x, y); return; }   // creuser, portes : un toucher suffit, comme avant
+  buildHover(x, y); const hv = state.hover3;
+  if (!hv) { POSE = null; phoneRender(); return; }
+  if (hv.room) { POSE = null; clickAt(x, y); phoneRender(); return; }   // une salle déjà là : son amélioration, comme avant
+  const b = BUILD[state.tool], tpc = Math.round(b.pieces*TIERS[state.tier || 'std'].cost), run = hv.run, dx = SIMPLE() && run ? digExtra(run) : null;
+  const why = !run && hv.cell && placeVeto(hv.cell, state.tool) ? placeVeto(hv.cell, state.tool) : !run ? (SIMPLE() ? `pas la place ici : il faut ${b.n} cases libres côte à côte, à côté d’un espace ouvert` : `il faut ${b.n} cases creusées côte à côte`) : !canPay(tpc) || (dx && !dx.ok) ? (AV() ? 'pas assez d’argent' : 'pas assez de pièces') : '';
+  const cells = run || [hv.cell], xa = cells[0].x0, xb = cells[cells.length - 1].x1, top = LV[cells[0].l] - RH;
+  POSE = { w: toWorld(x, y), xa, xb, top, ok: !why, txt: why ? `${b.nom} : ${why}` : `${b.nom} · ${costTxt(tpc)}${dx && dx.n ? dx.txt : ''}`, key: [state.tool, state.tier, xa, top, why].join('|') };
+  if (navigator.vibrate) navigator.vibrate(8);
+  phoneRender();
+}
+function posePlace() {   // « Confirmer » reste collé sous la zone choisie (ou au-dessus s'il n'y a pas la place), quel que soit le cadrage
+  const el = $('mPose'); if (!POSE || !el || el.hidden) return;
+  const w = el.offsetWidth, h = el.offsetHeight, pad = clampCam.pad || [80, 140];
+  const cx = ((POSE.xa + POSE.xb)/2 - camX)*Z, yt = (POSE.top - camY)*Z, yb = (POSE.top + RH - camY)*Z;
+  const lo = pad[0] + 6, hi = innerHeight - ($('mtab').offsetHeight || 64) - h - 6;
+  let y = yb + 8; if (y > hi) y = yt - h - 8;
+  el.style.transform = `translate(${Math.round(clamp(cx - w/2, 8, innerWidth - w - 8))}px,${Math.round(clamp(y, lo, Math.max(lo, hi)))}px)`;
 }
 setTimeout(() => { phoneInit(); phoneRender(); }, 0);
 
@@ -6628,7 +6658,7 @@ function fontFloor(root) {
 const roomZ = rm => clamp(innerWidth/(((rm ? rm.x1 - rm.x0 : 120)) + 36), minZoom(), 6);   // zoom où une salle remplit la largeur
 const overviewZ = () => Math.max(minZoom(), innerWidth/420);
 function tapAt(x, y) {
-  if (state.build) { clickAt(x, y); return; }   // en pose, pas d'attente : le toucher pose
+  if (state.build) { if (document.body.classList.contains('phone')) posePick(x, y); else clickAt(x, y); return; }   // en pose : le toucher choisit l'emplacement, « Confirmer » pose
   tapAt.last = { t: performance.now(), x, y };   // le toucher agit tout de suite (plus d'attente de 260 ms) ; un second toucher au même endroit le transforme en zoom
   clickAt(x, y); phoneRender();
 }
@@ -7095,7 +7125,7 @@ const minZoom = () => state.view === 'side' ? fitView('side') : 0.3;
 function longPress(x, y) {
   if (!tch) return; tch.long = true;
   if (navigator.vibrate) navigator.vibrate(15);
-  if (state.build && state.view === 'side') { buildHover(x, y); return; }
+  if (state.build && state.view === 'side') { if (document.body.classList.contains('phone')) posePick(x, y); else buildHover(x, y); return; }
   const p = personAt(x, y); state.hover = p;
   if (!p) roomTipAt({ clientX: x, clientY: y }, true);
   clearTimeout(longPress.t); longPress.t = setTimeout(() => { $('roomTip').hidden = true; state.hover = null; }, 3500);
@@ -7106,7 +7136,7 @@ cv.addEventListener('touchstart', e => {
   if (t.length === 1) {
     const a = t[0]; inertia = null; tch = { x: a.clientX, y: a.clientY, cx: cam.x, cy: cam.y, moved: false, long: false, pinch: null, hist: [[performance.now(), a.clientX, a.clientY]] };
     tch.lp = setTimeout(() => { if (tch && !tch.moved && !tch.pinch) longPress(a.clientX, a.clientY); }, 450);
-    if (state.build && state.view === 'side') buildHover(a.clientX, a.clientY);   // on voit où la salle irait
+    if (state.build && state.view === 'side' && !document.body.classList.contains('phone')) buildHover(a.clientX, a.clientY);   // on voit où la salle irait (au téléphone, c'est le toucher relâché qui choisit)
   } else if (t.length >= 2) {
     if (!tch) tch = { moved: true }; clearTimeout(tch.lp);
     const q = pinchOf(t); tch.pinch = { d: q.d, Z0: Z, w: toWorld(q.mx, q.my) }; tch.moved = true; camGoal = null;
@@ -7226,7 +7256,9 @@ function clampCam() {   // vue de face : la caméra ne sort jamais du terrain
   Z = Math.max(Z, fitView('side'));
   const hw = innerWidth/(2*Z), hh = innerHeight/(2*Z);
   cam.x = SX1 - SX0 <= 2*hw ? (SX0 + SX1)/2 : clamp(cam.x, SX0 + hw, SX1 - hw);
-  cam.y = SY1 - SY0 <= 2*hh ? (SY0 + SY1)/2 : clamp(cam.y, SY0 + hh, SY1 - hh);
+  const pad = document.body.classList.contains('phoneRun') && clampCam.pad;   // téléphone : marge pour sortir les niveaux de sous la plaque d'état (haut) et les touches (bas)
+  if (pad) cam.y = clamp(cam.y, Math.min(SY0 + hh - pad[0]/Z, (SY0 + SY1)/2), Math.max(SY1 - hh + pad[1]/Z, (SY0 + SY1)/2));
+  else cam.y = SY1 - SY0 <= 2*hh ? (SY0 + SY1)/2 : clamp(cam.y, SY0 + hh, SY1 - hh);
 }
 function frame(now) {
   if (PHONE && now - (frame.lr || 0) < 31) { requestAnimationFrame(frame); return; } frame.lr = now;
@@ -7247,6 +7279,7 @@ function frame(now) {
   if (inertia) { cam.x += inertia.vx*dt; cam.y += inertia.vy*dt; const f = Math.exp(-dt*3.2); inertia.vx *= f; inertia.vy *= f; if (Math.hypot(inertia.vx, inertia.vy)*Z < 12) inertia = null; }
   clampCam();
   step(dt); render(now);
+  if (POSE) posePlace();
   { const c = $('c'), on = (state.shakeUntil || 0) > now; c.style.transform = on ? `translate(${(Math.random() - 0.5)*2*state.shakeAmp}px,${(Math.random() - 0.5)*2*state.shakeAmp}px)` : ''; }   // secousse d'une bombe
   uiT -= dt; if (uiT <= 0) { uiT = 0.25; updateUI(); if (document.body.classList.contains('phone')) phoneRender(); }
   requestAnimationFrame(frame);
