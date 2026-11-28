@@ -2,6 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#121411">
 <title>Directeur de bunker — lot 20</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -411,6 +415,31 @@
   .ct col.w-keep{width:2.2%} .ct col.w-st{width:5.2%} .ct col.w-nom{width:9%} .ct col.w-fam{width:5.5%} .ct col.w-role{width:10.5%} .ct col.w-plus{width:13%} .ct col.w-minus{width:12%}
   .ct col.w-n{width:3.2%} .ct col.w-pieces{width:5.4%} .ct col.w-work{width:4.4%} .ct col.w-use{width:5.6%} .ct col.w-lux{width:2.6%} .ct col.w-cond{width:6%} .ct col.w-lv{width:10.4%} .ct col.w-note{width:5%}
   #catPage a:focus-visible,#catPage button:focus-visible,#catPage input:focus-visible{outline:2px solid var(--ambre,#f2a531);outline-offset:2px}
+  /* téléphone et tablette */
+  html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+  #c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  @media (max-width:760px), (max-height:520px) and (pointer:coarse){
+    #hud{top:max(4px,env(safe-area-inset-top));left:4px;right:4px;max-width:none;gap:6px;padding:4px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    #hud::-webkit-scrollbar{display:none}
+    #res{flex-wrap:nowrap;gap:2px} #clock{font-size:15px!important;white-space:nowrap;flex:none} #speed{flex:none}
+    .dial{width:56px;flex:none} .dial svg{width:56px;height:33px} .dial .l{display:none} .dial .v{font-size:10.5px}
+    .kpi,.ctr{flex:none}
+    #hot{bottom:max(4px,env(safe-area-inset-bottom));max-width:calc(100vw - 8px);padding:4px;gap:3px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    #hot::-webkit-scrollbar{display:none}
+    #hot button{min-width:54px;padding:3px 4px;font-size:10.5px} #hot button i{font-size:18px}
+    body.simple #hot{bottom:max(4px,env(safe-area-inset-bottom))}
+    body.simple #nextStep{bottom:78px;max-width:calc(100vw - 16px)} body.simple #hotTip{bottom:78px}
+    #notifs,body.simple #notifs,body.leftOpen #notifs{left:6px!important;right:6px;bottom:126px!important;width:auto;max-width:none}
+    #modal{width:96vw;max-height:84vh;overflow:auto;padding:14px 14px 12px}
+    #roomTip{width:min(300px,88vw)}
+    #list,#dir,#build,#shop,#cat,#fiche{left:4px!important;right:4px!important;width:auto!important;max-width:none!important;max-height:62vh!important;top:auto!important;bottom:76px!important;overflow:auto}
+    #intro .ic.two{width:100vw;max-height:100vh;border-radius:0}
+    .tw{overflow-x:auto!important} table.ct{width:1150px!important}
+    .fq-grid,.rl-grid,.cg,.gg{grid-template-columns:1fr!important}
+    #catPage .sw{display:flex;overflow-x:auto;max-width:100%} #catPage .sw a{white-space:nowrap;padding:6px 10px}
+    #catPage h1{font-size:34px} .fq-top input{min-width:0!important;width:100%}
+    #scen .ir{flex-wrap:wrap;justify-content:center;gap:4px} #scen .ir>span{width:100%;text-align:center} #scen .ib{flex-wrap:wrap;justify-content:center} #introR{padding:16px 12px}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -1250,6 +1279,7 @@ function drawRoomFocus() {   // assombrit tout sauf la salle où l'on est entré
 function resize() {
   cv.width = innerWidth; cv.height = innerHeight; lightC.width = Math.ceil(innerWidth*LS); lightC.height = Math.ceil(innerHeight*LS);
   VIEWS.side.Z = fitView('side'); VIEWS.top.Z = fitView('top'); Z = fitView(state.view);
+  if (innerWidth < 760 && state.view === 'side') { Z = Math.max(Z, innerWidth/400); cam.x = 340; cam.y = 220; camGoal = null; }   // téléphone : on cadre sur le bunker, pas sur toute la coupe
 }
 function setView(v) {
   if (state.blank && v === 'top') { toast('La vue du dessus montre le bunker d’origine : elle n’existe pas pour un bunker parti de zéro.'); return; }
@@ -6592,16 +6622,60 @@ addEventListener('mousemove', e => {
   state.hover = personAt(e.clientX, e.clientY); roomTipAt(e, !state.hover && !(drag && drag.moved) && e.target === cv);
   cv.style.cursor = state.hover || (!drag && roomUnder(e.clientX, e.clientY)) ? 'pointer' : drag && drag.moved ? 'grabbing' : 'default';
 });
+function clickAt(x, y) {   // un clic (ou un tapotement) sur le bunker
+  if (state.build && state.view === 'side') { buildClick(x, y); buildHover(x, y); return; }
+  const p = personAt(x, y), r = p ? null : roomUnder(x, y);
+  if (p) select(p, false);
+  else if (r && !(state.room && state.room.id === r.id && state.room.x === r.x)) enterRoom(r);
+  else if (!r) { select(null); leaveRoom(); }
+}
 addEventListener('mouseup', e => {
-  if (drag && !drag.moved && e.target === cv && state.build && state.view === 'side') { buildClick(e.clientX, e.clientY); buildHover(e.clientX, e.clientY); drag = null; return; }
-  if (drag && !drag.moved && e.target === cv) {
-    const p = personAt(e.clientX, e.clientY), r = p ? null : roomUnder(e.clientX, e.clientY);
-    if (p) select(p, false);
-    else if (r && !(state.room && state.room.id === r.id && state.room.x === r.x)) enterRoom(r);
-    else if (!r) { select(null); leaveRoom(); }
-  }
+  if (drag && !drag.moved && e.target === cv) clickAt(e.clientX, e.clientY);
   drag = null;
 });
+// --- le tactile : un doigt déplace la vue, deux doigts zooment, un tapotement clique, un appui long montre la fiche
+let tch = null;
+const minZoom = () => state.view === 'side' ? fitView('side') : 0.3;
+function longPress(x, y) {
+  if (!tch) return; tch.long = true;
+  if (navigator.vibrate) navigator.vibrate(15);
+  if (state.build && state.view === 'side') { buildHover(x, y); return; }
+  const p = personAt(x, y); state.hover = p;
+  if (!p) roomTipAt({ clientX: x, clientY: y }, true);
+  clearTimeout(longPress.t); longPress.t = setTimeout(() => { $('roomTip').hidden = true; state.hover = null; }, 3500);
+}
+function pinchOf(t) { const [a, b] = [t[0], t[1]]; return { mx: (a.clientX + b.clientX)/2, my: (a.clientY + b.clientY)/2, d: Math.max(20, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)) }; }
+cv.addEventListener('touchstart', e => {
+  e.preventDefault(); const t = e.touches;
+  if (t.length === 1) {
+    const a = t[0]; tch = { x: a.clientX, y: a.clientY, cx: cam.x, cy: cam.y, moved: false, long: false, pinch: null };
+    tch.lp = setTimeout(() => { if (tch && !tch.moved && !tch.pinch) longPress(a.clientX, a.clientY); }, 450);
+    if (state.build && state.view === 'side') buildHover(a.clientX, a.clientY);   // on voit où la salle irait
+  } else if (t.length >= 2) {
+    if (!tch) tch = { moved: true }; clearTimeout(tch.lp);
+    const q = pinchOf(t); tch.pinch = { d: q.d, Z0: Z, w: toWorld(q.mx, q.my) }; tch.moved = true; camGoal = null;
+  }
+}, { passive: false });
+cv.addEventListener('touchmove', e => {
+  e.preventDefault(); if (!tch) return; const t = e.touches;
+  if (t.length >= 2 && tch.pinch) {
+    const q = pinchOf(t); Z = clamp(tch.pinch.Z0*q.d/tch.pinch.d, minZoom(), 10);
+    cam.x = tch.pinch.w[0] - (q.mx - innerWidth/2)/Z; cam.y = tch.pinch.w[1] - (q.my - innerHeight/2)/Z; return;
+  }
+  const a = t[0], dx = a.clientX - tch.x, dy = a.clientY - tch.y;
+  if (Math.hypot(dx, dy) > 10) { tch.moved = true; clearTimeout(tch.lp); }
+  if (tch.moved && !tch.pinch) { camGoal = null; cam.x = tch.cx - dx/Z; cam.y = tch.cy - dy/Z; }
+}, { passive: false });
+cv.addEventListener('touchend', e => {
+  e.preventDefault(); if (!tch) return;
+  if (e.touches.length) {   // on lève un des deux doigts : le doigt restant reprend la main sans sauter
+    const a = e.touches[0]; tch = { x: a.clientX, y: a.clientY, cx: cam.x, cy: cam.y, moved: true, long: false, pinch: null }; return;
+  }
+  clearTimeout(tch.lp); const c = e.changedTouches[0];
+  if (!tch.moved && !tch.long) clickAt(c.clientX, c.clientY);
+  tch = null;
+}, { passive: false });
+cv.addEventListener('touchcancel', () => { if (tch) clearTimeout(tch.lp); tch = null; });
 cv.addEventListener('wheel', e => { e.preventDefault(); camGoal = null; const [wx, wy] = toWorld(e.clientX, e.clientY); Z = clamp(Z*(e.deltaY < 0 ? 1.12 : 1/1.12), state.view === 'side' ? fitView('side') : 0.3, 10); cam.x = wx - (e.clientX - innerWidth/2)/Z; cam.y = wy - (e.clientY - innerHeight/2)/Z; }, { passive: false });
 const keys = new Set();
 addEventListener('keydown', e => {
