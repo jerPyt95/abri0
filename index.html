@@ -6,6 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#121411">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ABRI 0">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Directeur de bunker — lot 20</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -420,6 +424,8 @@
   #mbar button i{font-style:normal;font-size:24px} #mbBuild{flex:1} #mbOut,#mbIn{width:58px} #mbCancel{display:none;flex:1;background:linear-gradient(180deg,#6a3a2a,#4a2418)!important}
   body.hotOpen #mbBuild{background:linear-gradient(180deg,#f2b84a,#d8902a);color:#14110c}
   body.building #mbCancel{display:flex} body.building #mbBuild{flex:0 0 auto;padding:0 14px} body.building #mbBuild span{display:none}
+  #hot .mn,#hot .mr{display:none}
+  button,.vbtn,a{touch-action:manipulation}
   /* téléphone et tablette */
   html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
   #c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -449,6 +455,19 @@
     #notifs,body.simple #notifs,body.leftOpen #notifs{bottom:calc(82px + env(safe-area-inset-bottom))!important}
     body.simple #nextStep,body.simple #hotTip{bottom:calc(80px + env(safe-area-inset-bottom))}
     #list,#dir,#build,#shop,#cat,#fiche{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+    /* la liste des salles : une ligne par salle */
+    body.hotOpen #hot:not([hidden]){grid-template-columns:1fr!important;gap:4px!important;max-height:66vh!important}
+    body.hotOpen #hot [data-hot]{display:grid;grid-template-columns:44px 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:10px;text-align:left;padding:8px 10px!important;min-height:58px}
+    body.hotOpen #hot [data-hot] i{grid-row:1/3;font-size:28px!important;margin:0!important;text-align:center}
+    body.hotOpen #hot [data-hot] .sn{display:none} body.hotOpen #hot [data-hot] .mn{display:block;font-size:15px} body.hotOpen #hot [data-hot] .mr{display:block;grid-column:2;font-style:normal;font-size:12px;color:#b8ac90;line-height:1.25}
+    body.hotOpen #hot [data-hot] small{grid-column:3;grid-row:1/3;font-size:13px!important;color:var(--ambre,#f2a531)}
+    body.hotOpen #hot .tools{grid-template-columns:repeat(3,1fr)!important}
+    /* des cibles assez grandes pour un doigt (44 px) et un texte lisible */
+    #speed button,#hud button{min-width:40px;min-height:38px}
+    .vbtn{min-height:44px}
+    #modal{font-size:15px} #modal .mc{min-height:54px;font-size:15px} #modal .mtxt{font-size:15px;line-height:1.45}
+    #list,#dir,#build,#shop,#cat,#fiche,#roomTip{font-size:14.5px}
+    #notifs > :nth-child(n+3){display:none}
     .fq-grid,.rl-grid,.cg,.gg{grid-template-columns:1fr!important}
     #catPage .sw{display:flex;overflow-x:auto;max-width:100%} #catPage .sw a{white-space:nowrap;padding:6px 10px}
     #catPage h1{font-size:34px} .fq-top input{min-width:0!important;width:100%}
@@ -526,7 +545,8 @@
 // =====================================================================
 const T = 16;              // une case = 16 unités (≈ 1 m)
 const MW = 47, MH = 27;    // taille du plan en cases
-const RES = 3;             // résolution du plan précalculé (pixels par unité)
+const PHONE = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820;   // téléphone (pas une tablette)
+const RES = PHONE ? 2 : 3;   // résolution du plan précalculé (pixels par unité) : 2,2 fois moins de mémoire sur téléphone
 
 // ---------------------------------------------------------------------
 //  Outils
@@ -5091,7 +5111,7 @@ function renderHot() {
   const price = k => costTxt(Math.round(BUILD[k].pieces*TIERS[state.tier || 'std'].cost));
   const key = JSON.stringify([list, miss, state.build && state.tool, AV() ? Math.round(state.money/50) : Math.round(state.res.pieces), state.tier, $('shop').hidden, $('list').hidden]);
   if (h.dataset.key === key) return; h.dataset.key = key;
-  h.innerHTML = list.map(k => `<button data-hot="${k}" class="${state.build && state.tool === k ? 'on' : ''} ${miss[0] === k ? 'need' : ''}" title="${BUILD[k].info}${miss.includes(k) ? ' — indispensable, il manque' : ''}"><i>${ROOM_IC[k] || '🏗'}</i>${BUILD[k].nom.split(' ')[0]}<small>${price(k)}</small></button>`).join('')
+  h.innerHTML = list.map(k => `<button data-hot="${k}" class="${state.build && state.tool === k ? 'on' : ''} ${miss[0] === k ? 'need' : ''}" title="${BUILD[k].info}${miss.includes(k) ? ' — indispensable, il manque' : ''}"><i>${ROOM_IC[k] || '🏗'}</i><span class="sn">${BUILD[k].nom.split(' ')[0]}</span><b class="mn">${BUILD[k].nom}</b><em class="mr">${(CARDS[k] && CARDS[k].role) || ''}</em><small>${price(k)}</small></button>`).join('')
     + `<span class="sep"></span><button data-hot="__cat" title="Toutes les salles, avec leurs avantages et leurs niveaux (T)"><i>📖</i>Tout<small>catalogue</small></button>`
     + `<span class="sep"></span><span class="tools">${AV() ? `<button data-tool="shop" class="${$('shop').hidden ? '' : 'on'}" title="Argent, préventes, stocks, embauche"><i>💰</i>Préparatifs</button>` : `<button data-tool="list" class="${$('list').hidden ? '' : 'on'}" title="Les habitants (P)"><i>👥</i>Habitants</button><button data-tool="dir" title="Rations, postes (B)"><i>📋</i>Bureau</button><button data-tool="map" title="Sorties (M)"><i>🗺</i>Dehors</button>`}<button data-tool="mode" title="Passer en mode expert : tous les réglages"><i>🛠</i>Expert</button><button data-tool="home" title="Vos parties"><i>⌂</i>Accueil</button></span>`;
   h.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => { const t = b.dataset.tool; if (t === 'shop') toggleShop(); else if (t === 'list') toggleList(); else if (t === 'dir') toggleDir(); else if (t === 'map') toggleMap(); else if (t === 'mode') setMode(false); else if (t === 'home') $('homeBtn').click(); h.dataset.key = ''; renderHot(); });
@@ -6783,6 +6803,7 @@ function clampCam() {   // vue de face : la caméra ne sort jamais du terrain
   cam.y = SY1 - SY0 <= 2*hh ? (SY0 + SY1)/2 : clamp(cam.y, SY0 + hh, SY1 - hh);
 }
 function frame(now) {
+  if (PHONE && now - (frame.lr || 0) < 31) { requestAnimationFrame(frame); return; } frame.lr = now;
   if (document.body.classList.contains('building') !== !!state.build) document.body.classList.toggle('building', !!state.build);   // la barre du téléphone suit le mode pose
   const dt = Math.min(0.1, (now - last)/1000); last = now;
   const pan = 300/Z*dt;
@@ -6800,6 +6821,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+for (const ev of ['visibilitychange', 'pagehide']) addEventListener(ev, () => { if ((document.hidden || ev === 'pagehide') && $('intro').hidden && !state.over && !state.noSave) { try { saveGame(); } catch (e) {} } });
 </script>
 </body>
 </html>
