@@ -556,6 +556,23 @@
   /* téléphone et tablette */
   html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
   #c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  /* ===== téléphone : les réflexes d'une appli, pas d'une page web ===== */
+  /* un appui long ne sélectionne pas de texte et n'ouvre ni loupe ni menu Copier ; on garde la sélection là où on écrit et là où on lit (catalogue, FAQ) */
+  body.phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  body.phone :is(input,textarea,select,[contenteditable]),body.phone #catPage{-webkit-user-select:text;user-select:text}
+  /* pas de zoom de page au double toucher ; le canevas garde ses propres gestes */
+  body.phone *{touch-action:manipulation} body.phone #c{touch-action:none}
+  /* sous 16 px, Safari iOS zoome la page dès qu'on touche un champ */
+  body.phone :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea),
+  body.phone :is(#shop,#dir,#list,#cat,#fiche,#build,#modal,#laws,#map,#rad,.msheet) :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea){font-size:16px!important;min-height:44px}
+  /* un tiroir qu'on fait défiler n'entraîne pas la page derrière lui */
+  body.phone :is(#shop,#dir,#list,#cat,#fiche,#build,#modal,#hot,#laws,#map,#rad,#hotTip,.msheet){overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  /* hauteurs comptées sur l'écran réellement visible (barre d'adresse de Safari comprise) */
+  @supports (height:1dvh){
+    body.phone #list,body.phone #dir,body.phone #shop,body.phone #cat,body.phone #fiche,body.phone #build,body.phone .msheet:not([hidden]),body.phone.hotOpen #hot:not([hidden]){max-height:62dvh!important}
+    body.phone #modal{max-height:88dvh!important}
+    body.phone #hotTip.full{max-height:55dvh}
+  }
   @media (max-width:760px), (max-height:520px) and (pointer:coarse){
     #hud{top:max(4px,env(safe-area-inset-top));left:4px;right:4px;max-width:none;gap:6px;padding:4px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
     #hud::-webkit-scrollbar{display:none}
@@ -6609,9 +6626,21 @@ const roomZ = rm => clamp(innerWidth/(((rm ? rm.x1 - rm.x0 : 120)) + 36), minZoo
 const overviewZ = () => Math.max(minZoom(), innerWidth/420);
 function tapAt(x, y) {
   if (state.build) { clickAt(x, y); return; }   // en pose, pas d'attente : le toucher pose
-  const t = performance.now(), last = tapAt.last;
-  if (last && t - last.t < 300 && Math.hypot(x - last.x, y - last.y) < 40) { clearTimeout(last.timer); tapAt.last = null; zoomAt(x, y); return; }
-  tapAt.last = { t, x, y, timer: setTimeout(() => { tapAt.last = null; clickAt(x, y); }, 260) };
+  tapAt.last = { t: performance.now(), x, y };   // le toucher agit tout de suite (plus d'attente de 260 ms) ; un second toucher au même endroit le transforme en zoom
+  clickAt(x, y); phoneRender();
+}
+// Le second toucher d'un double toucher : on l'attrape avant tout le monde, où qu'il tombe (canevas, voile, carte qui vient de monter),
+// on referme ce que le premier a ouvert et on zoome. Rien d'autre ne le reçoit : pas de bouton pressé par erreur dans la carte.
+{ const near = t => { const L = tapAt.last; return L && t && performance.now() - L.t < 300 && Math.hypot(t.clientX - L.x, t.clientY - L.y) < 40; };
+  document.addEventListener('touchstart', e => { tapAt.dbl = e.touches.length === 1 && near(e.touches[0]); if (tapAt.dbl) e.stopPropagation(); }, { capture: true, passive: true });
+  document.addEventListener('touchend', e => {
+    if (!tapAt.dbl) return; tapAt.dbl = false; e.stopPropagation(); if (e.cancelable) e.preventDefault();
+    const L = tapAt.last; tapAt.last = null; if (!L) return;
+    closeSheets(); $('roomTip').hidden = true; zoomAt(L.x, L.y);
+  }, { capture: true, passive: false });
+  document.addEventListener('touchcancel', () => { tapAt.dbl = false; }, { capture: true, passive: true });
+  // l'appui long n'ouvre pas le menu du navigateur (sauf dans un champ)
+  if (PHONE) document.addEventListener('contextmenu', e => { if (!e.target.closest('input,textarea,select,[contenteditable],#catPage')) e.preventDefault(); });
 }
 function zoomAt(x, y) {   // double tapotement : on plonge vers ce point, ou on remonte
   const [wx, wy] = toWorld(x, y), rm = sroomAt(x, y);
