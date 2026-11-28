@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABRI 0 — 120 idées pour donner envie de rejouer</title>
+<style>
+  :root { --bg: #14110d; --card: #1e1a14; --line: #3a3226; --txt: #e8dfcc; --mu: #a89a80; --gold: #f0c46a; --up: #7fc87a; --mid: #d8a030; --hi: #e0703a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.55 system-ui, "Segoe UI", sans-serif; }
+  header { padding: 40px 6vw 24px; border-bottom: 1px solid var(--line); }
+  .sw { display: inline-flex; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .sw a { padding: 6px 16px; color: var(--mu); text-decoration: none; font-weight: 700; font-size: 13px; }
+  .sw a.on { background: var(--gold); color: #14110c; } .sw a:not(.on):hover { color: var(--txt); }
+  header small { color: var(--gold); letter-spacing: .18em; font-size: 11px; text-transform: uppercase; }
+  h1 { font: 700 34px/1.15 Georgia, serif; margin: 6px 0 10px; }
+  header p { color: var(--mu); max-width: 760px; margin: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 13px; color: var(--mu); }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid currentColor; white-space: nowrap; }
+  .e1 { color: var(--up); } .e2 { color: var(--mid); } .e3 { color: var(--hi); }
+  .top { color: var(--gold); }
+  nav { position: static; background: rgba(20,17,13,.95); border-bottom: 1px solid var(--line); padding: 10px 6vw; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
+  nav button { background: none; border: 1px solid var(--line); color: var(--txt); border-radius: 14px; padding: 4px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+  nav button.on { border-color: var(--gold); color: var(--gold); }
+  main { padding: 20px 6vw 60px; }
+  section h2 { font: 700 20px Georgia, serif; margin: 28px 0 4px; color: var(--gold); }
+  section > p { color: var(--mu); margin: 0 0 12px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .idea { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .idea.star { border-color: #6a5420; }
+  .idea h3 { margin: 0; font-size: 16px; display: flex; gap: 8px; align-items: baseline; }
+  .idea h3 b { color: var(--gold); font-variant-numeric: tabular-nums; min-width: 22px; }
+  .idea p { margin: 0; color: #d4cab4; font-size: 14px; }
+  .why { color: var(--mu) !important; font-size: 13px !important; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .pick { margin-top: 32px; background: #241e14; border: 1px solid #6a5420; border-radius: 10px; padding: 16px 20px; }
+  .pick h2 { margin-top: 0; }
+  .pick ol { margin: 6px 0 0; padding-left: 20px; }
+  .pick li { margin: 4px 0; }
+  footer { color: var(--mu); font-size: 12px; padding: 0 6vw 30px; }
+  .keep { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding-top: 8px; border-top: 1px dashed var(--line); cursor: pointer; font-size: 13px; color: var(--mu); user-select: none; }
+  .keep input { width: 18px; height: 18px; accent-color: #f0c46a; cursor: pointer; }
+  .idea.kept { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+  .idea.kept .keep { color: var(--gold); }
+  .idea.done { opacity: .45; filter: grayscale(.9); }
+  .idea.done h3::after { content: '✔ déjà en place'; margin-left: auto; font-size: 11px; color: var(--up); border: 1px solid var(--up); border-radius: 10px; padding: 0 7px; white-space: nowrap; }
+  .note { width: 100%; min-height: 38px; resize: vertical; background: #15120d; color: var(--txt); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 13px; line-height: 1.4; }
+  .note:focus { outline: none; border-color: var(--gold); }
+  .note::placeholder { color: #6a604c; }
+  .idea.noted .note { border-color: #6a5420; }
+  #save { position: sticky; top: 0; z-index: 3; padding: 10px 6vw; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; background: #191510; }
+  #save b { color: var(--gold); }
+  #save .st { color: var(--mu); }
+  #save .st.ok { color: var(--up); } #save .st.warn { color: var(--mid); }
+  #save button { background: #2a2216; border: 1px solid #6a5420; color: var(--gold); border-radius: 6px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="sw"><a class="on">💡 Idées</a><a href="index.html#catalogue">🏗 Catalogue des salles</a><a href="index.html#logiques">🕸 Logiques du jeu</a><a href="index.html#faq">❓ FAQ</a><a href="index.html#realisme">🌍 Réalisme</a><a href="index.html">▶ Jouer</a></div>
+  <small>ABRI 0 · directeur de bunker</small>
+  <h1>120 idées pour donner envie de faire « encore un jour »</h1>
+  <p>Le jeu a beaucoup de règles mais peu de moments : rien ne tire le joueur en avant, et les habitants restent des chiffres. Ces idées visent deux envies opposées : <b style="color:#8ab4e0">recommencer à zéro</b>, parce que chaque départ est différent et qu’une partie perdue rapporte quand même ; et <b style="color:#c89ae0">faire durer très longtemps</b> une partie, parce qu’au jour 200 il reste des choses à construire, à découvrir et à transmettre. Les 30 dernières portent sur le confort de jeu et les mécaniques. Cochez « Je retiens » sur les idées à construire et ajoutez une note sous chaque carte si besoin : tout est gardé, et une idée construite passe en gris « déjà en place ».</p>
+  <div class="legend">
+    <span><span class="tag e1">effort faible</span> quelques heures</span>
+    <span><span class="tag e2">effort moyen</span> un lot</span>
+    <span><span class="tag e3">effort élevé</span> plusieurs lots</span>
+    <span><span class="tag top">★ prioritaire</span> meilleur rapport effet / effort</span>
+    <span><span class="tag" style="color:#8ab4e0">↻ recommencer</span> <span class="tag" style="color:#c89ae0">∞ faire durer</span> <span class="tag" style="color:#b0b8c8">↻ ∞ les deux</span></span>
+  </div>
+</header>
+<div id="save"></div>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>Propositions du 27/11/2026, à arbitrer : rien n’est encore construit. Le classement par effort est une estimation, pas une mesure.</footer>
+<script>
+const FAMS = [
+  ['but', 'Un but à court terme', 'Ce qui fait jouer la prochaine demi-heure.'],
+  ['attache', 'S’attacher aux habitants', 'Ce qui fait qu’une mort compte.'],
+  ['histoire', 'Une histoire qui avance', 'Ce qui fait que vos choix reviennent vous chercher.'],
+  ['rejouer', 'Rejouer', 'Ce qui fait relancer une partie après une défaite.'],
+  ['sens', 'Les sens', 'Ce qui rend le bunker vivant à l’écran.'],
+  ['tension', 'Tension et surprise', 'Ce qui fait battre le cœur.'],
+  ['neuf', 'Chaque départ est différent', 'Ce qui rend la 10e partie aussi neuve que la première.'],
+  ['meta', 'Ce qu’on garde d’une partie à l’autre', 'Ce qui fait qu’une partie perdue n’est jamais du temps perdu.'],
+  ['long', 'Des projets qui prennent des semaines', 'Ce qu’on construit au jour 80 et qu’on n’aurait pas pu imaginer au jour 5.'],
+  ['gen', 'Les générations', 'Ce qui fait qu’une partie de 300 jours devient une saga.'],
+  ['monde', 'Un monde qui change', 'Ce qui empêche une longue partie de tourner en rond.'],
+  ['surprise', 'Rareté et chance', 'Ce qui fait espérer quelque chose à chaque sortie, à chaque arrivée.'],
+  ['social', 'Partager et se comparer', 'Ce qui fait parler du jeu autour de soi.'],
+  ['ux', 'Confort et lisibilité (UX)', 'Ce qui fait comprendre la situation en deux secondes et agir sans friction.'],
+  ['gp', 'Mécaniques de jeu', 'Ce qui donne plus de prise au joueur, et moins de micro-gestion.'] ];
+const IDEAS = [
+  ['but', 'Contrats du jour', 'Chaque matin, trois petits défis au choix : « aucun repas froid aujourd’hui », « réparer le générateur avant midi », « personne sous 40 de moral ». Une récompense immédiate : pièces, moral, un objet rare.', 'Donne un but à chaque session, même courte.', 2, true],
+  ['but', 'Paliers de survie', 'Jour 10, 30, 60, 100… : une petite cérémonie, un bilan illustré, un bonus durable à choisir parmi trois (une salle offerte, un habitant qualifié, un projet de recherche fini).', 'Crée des rendez-vous qu’on veut atteindre.', 1, true],
+  ['but', 'Le plan du directeur', 'Le joueur se fixe lui-même un objectif à 7 jours (« autonomie en eau ») et le jeu suit sa progression, avec une barre et un verdict.', 'Rend visible le progrès que la partie fabrique déjà.', 1, false],
+  ['but', 'Collection de salles au niveau 3', 'Un tableau des salles portées au niveau 3, avec un effet de prestige à chaque nouvelle entrée et une récompense quand une famille est complète.', 'Le plaisir de compléter une liste.', 1, false],
+  ['but', 'Demandes des habitants', 'Un habitant demande quelque chose de précis (« une salle de sport », « voir ma sœur au bunker des Crêtes »). Le satisfaire le rend fidèle ; l’ignorer le rend amer.', 'Des micro-objectifs qui ont un visage.', 2, false],
+  ['attache', 'Des secrets à découvrir', 'Chaque habitant cache un passé révélé peu à peu : ancien militaire, voleur repenti, médecin radié, enfant resté dehors. Le secret change ce qu’il sait faire et comment il réagit.', 'On s’attache à quelqu’un qu’on découvre.', 2, true],
+  ['attache', 'Le journal intime', 'Une phrase par jour et par habitant, écrite selon ce qu’il a vécu (« Karim a encore servi froid. Je n’ai rien dit. »). Lisible sur sa fiche.', 'Transforme les chiffres en personnes.', 2, false],
+  ['attache', 'Les enfants grandissent', 'Les bébés deviennent des enfants, puis des adolescents qui apprennent un métier à l’école et héritent du caractère de leurs parents.', 'Un futur à protéger, sur plusieurs générations.', 2, true],
+  ['attache', 'Amitiés et rivalités visibles', 'Un graphe des liens : qui s’aime, qui se déteste, qui se protège. Les rivaux se volent, les amis se défendent lors d’une bagarre.', 'Le bunker devient une petite société lisible.', 2, false],
+  ['attache', 'Les morts ne s’oublient pas', 'Un mur du souvenir dans la chapelle ou la salle commune, avec la photo et une phrase. Les proches s’y recueillent ; l’anniversaire d’une mort pèse sur le moral.', 'Chaque perte laisse une trace.', 1, false],
+  ['histoire', 'Des événements qui s’enchaînent', 'Le chef des pillards épargné revient avec une offre. La secte tolérée réclame la chapelle. L’allié des Crêtes appelle à l’aide. Chaque choix ouvre une suite.', 'Vos décisions ont une mémoire.', 2, true],
+  ['histoire', 'La radio du monde d’en haut', 'Des bribes de nouvelles qui racontent l’évolution du monde : une ville qui tombe, une armée qui se reforme, un vaccin annoncé ailleurs. Certaines sont des pièges.', 'On veut savoir la suite.', 1, false],
+  ['histoire', 'Des factions dehors', 'Les Crêtes, une milice, une communauté religieuse, des nomades : chacune a ses besoins, ses rivalités, et une opinion sur vous qui évolue.', 'Le monde réagit à ce que vous faites.', 3, false],
+  ['histoire', 'Des étapes plutôt qu’une fin', 'Au jour 100 ou 200, un dénouement selon votre style : sortir à la surface, fonder une ville, devenir un tyran, être renversé. La partie continue ensuite.', 'Une conclusion qui raconte votre partie, sans victoire qui arrête tout.', 1, false],
+  ['histoire', 'Le visiteur mystérieux', 'Un personnage récurrent frappe à la porte tous les 15 à 20 jours, toujours le même, avec une énigme ou un marché. Qui est-il ?', 'Un fil rouge à suivre.', 1, false],
+  ['rejouer', 'Débloquages entre les parties', 'Tenir 30, 60 ou 100 jours débloque un scénario, un type d’habitant, un plan de salle, une option de l’Avant. Le classement montre ce qui reste à gagner.', 'Une défaite fait progresser quand même.', 2, true],
+  ['rejouer', 'Directeurs différents', 'Choisir son directeur au départ : l’ancien militaire (sécurité, légitimité), la médecin (soins), le magnat (argent de l’Avant), le prêcheur (moral). Chacun a un défaut.', 'Chaque partie se joue autrement.', 2, true],
+  ['rejouer', 'Règles du jour', 'Une partie du jour, la même pour tous, avec un modificateur (« pas d’eau courante », « hiver nucléaire », « que des riches ») et un classement dédié.', 'Une raison de revenir chaque jour.', 2, false],
+  ['rejouer', 'Graines de partie', 'Une partie se résume en un code à partager. Un ami rejoue exactement la même carte et les mêmes événements, et compare son score.', 'La comparaison entre amis.', 1, false],
+  ['rejouer', 'Le récit de fin', 'Quand la partie s’arrête, une page récapitule l’histoire : les morts, les naissances, les décisions clés, les chiffres, à garder ou à partager.', 'On garde un souvenir de chaque partie.', 1, false],
+  ['sens', 'Le son', 'Le ronron du générateur, la sirène, les pleurs la nuit, la musique du bar, le silence quand le courant coupe. Un fond sonore qui change avec le moral.', 'Ce qui coûte le moins pour que le bunker paraisse vivant.', 1, true],
+  ['sens', 'Bulles de pensée', 'Les habitants affichent une petite icône ou une phrase au-dessus de leur tête : faim, peur, colère, amour. Au survol, la raison.', 'On lit l’état du bunker d’un coup d’œil.', 1, false],
+  ['sens', 'Fêtes et rituels', 'Anniversaires, naissance, retour d’une sortie réussie : une fête dans la salle commune, avec lumières, musique et habitants qui dansent.', 'Les bons moments se voient aussi.', 1, false],
+  ['sens', 'Le bunker qui vieillit', 'Les murs se couvrent de dessins d’enfants, d’affiches, de taches et de plantes au fil des jours, selon la vie qu’on y mène.', 'Le temps passé se voit.', 2, false],
+  ['sens', 'Les petits gestes', 'Des animations courtes : on se serre la main après une dispute, on console quelqu’un en deuil, un enfant court dans les couloirs.', 'De la tendresse dans un jeu dur.', 2, false],
+  ['tension', 'Crises jouées à la main', 'Un incendie, une inondation, une brèche : au lieu d’une fenêtre, on dirige les gens soi-même pendant 2 minutes, comme les sorties du lot 8.', 'Les moments dont on se souvient.', 3, true],
+  ['tension', 'Décisions chronométrées', 'Certaines fenêtres laissent 15 secondes pour choisir : la porte, le blessé, la bombe. Sans réponse, la pire option s’applique.', 'L’adrénaline d’un choix sous pression.', 1, false],
+  ['tension', 'Le traître', 'Un habitant travaille en secret pour une faction dehors. Les indices s’accumulent : rations manquantes, radio allumée la nuit. Le démasquer ou se tromper.', 'Une enquête au long cours.', 2, false],
+  ['tension', 'Saisons et météo', 'Hiver nucléaire, été caniculaire, tempêtes : des périodes qui changent les besoins (chauffage, eau, sorties impossibles), annoncées à l’avance.', 'Il faut anticiper, pas seulement réagir.', 2, false],
+  ['tension', 'Le dilemme moral', 'Des choix sans bonne réponse : sacrifier un vieux pour sauver deux enfants, livrer un habitant à une faction contre des vivres, mentir au groupe.', 'Ce qu’on raconte à ses amis après avoir joué.', 1, false],
+  ['neuf', 'Un terrain tiré au sort', 'Roche dure qui ralentit le creusement, nappe d’eau qui inonde le niveau −4 mais donne de l’eau gratuite, grotte naturelle déjà ouverte, vieille mine pleine de ferraille.', 'Le même bunker ne se construit jamais deux fois pareil.', 2, false],
+  ['neuf', 'De nouvelles catastrophes', 'Hiver volcanique (froid, pas de serres sans chauffage), pandémie lente (la maladie entre avec chaque arrivant), crue (les niveaux bas se noient), panne mondiale (plus de radio, plus d’électronique).', 'Chaque scénario change les priorités.', 3, true],
+  ['neuf', 'Choisir son équipe', 'Au départ, 16 candidats tirés au sort, on en garde 8. Chacun a un métier, un caractère, parfois un secret. Composer son équipe est déjà un jeu.', 'Le premier choix engage toute la partie.', 1, true],
+  ['neuf', 'Choisir son site', 'Une carte au départ : ville (sorties riches, pillards), montagne (moins de radiation, creusement lent), littoral (pêche, tempêtes), campagne (fermes, isolement).', 'Une stratégie différente dès la première minute.', 2, false],
+  ['neuf', 'Le bunker hérité', 'Commencer dans le bunker d’une partie précédente, des années plus tard : ruines, salles effondrées, journaux des anciens, peut-être des survivants.', 'Ses propres parties deviennent le décor des suivantes.', 2, true],
+  ['neuf', 'Des contraintes volontaires', 'Au départ, cocher des handicaps : une seule sauvegarde, pas de serre, que des riches inutiles, directeur détesté. Chacun multiplie le score du classement.', 'Le joueur règle lui-même la difficulté, et s’en vante.', 1, false],
+  ['neuf', 'Un Avant plus imprévisible', 'Un milliardaire rival construit aussi et débauche vos ouvriers, un journaliste enquête, un espion vole vos plans, un krach coupe vos crédits.', 'La phase de construction ne se joue jamais deux fois pareil.', 2, false],
+  ['neuf', 'Des cartes d’atout', 'Au départ, piocher 3 cartes parmi 40 : un ingénieur génial, un stock caché sous le sas, une dette envers la mafia, un enfant malade. On en garde deux.', 'Une petite surprise à chaque lancement.', 1, true],
+  ['meta', 'Des succès à collectionner', '« Tenir 100 jours sans mort », « faire naître 10 enfants », « survivre sans jamais rationner »… avec des titres de directeur à afficher dans le classement.', 'Des objectifs qui donnent une raison de tenter une autre façon de jouer.', 1, true],
+  ['meta', 'Les archives des bunkers', 'Une galerie de toutes ses parties : plan du bunker figé, chiffres, morts, naissances, la phrase de fin. On revoit son meilleur bunker comme un album.', 'Chaque partie laisse un souvenir consultable.', 1, false],
+  ['meta', 'Les revenants', 'Les survivants d’une ancienne partie peuvent frapper à la porte d’une nouvelle, avec leurs souvenirs (« j’étais à l’abri des Tilleuls, le directeur nous a abandonnés »).', 'Les parties se répondent entre elles.', 2, true],
+  ['meta', 'Les talents du directeur', 'Chaque partie rapporte de l’expérience ; les niveaux débloquent un talent de départ à choisir : négociateur, bâtisseur, médecin de formation…', 'On progresse même en perdant.', 2, false],
+  ['meta', 'Le défi de la semaine', 'Une partie imposée (même terrain, même équipe, même catastrophe) avec un classement entre joueurs et une fin dimanche soir.', 'Un rendez-vous hebdomadaire.', 2, false],
+  ['meta', 'Une campagne', 'Cinq bunkers liés, joués l’un après l’autre : ce qui survit du premier part fonder le deuxième, et ainsi de suite, jusqu’à un dénouement commun.', 'Un fil long au-dessus des parties courtes.', 3, false],
+  ['meta', 'Le fantôme de son record', 'Pendant la partie, une ligne discrète compare votre population, vos vivres et votre moral à ceux de votre meilleure partie au même jour.', 'Battre son propre record, jour après jour.', 1, false],
+  ['long', 'Les grands chantiers', 'Des projets sur 20 à 60 jours : forage d’un puits profond (eau illimitée), centrale géothermique (courant sans carburant), galerie vers le bunker des Crêtes.', 'Un horizon long, qui change la partie une fois fini.', 3, true],
+  ['long', 'Reconquérir la surface', 'Décontaminer ou nettoyer une zone autour de l’entrée, qui s’agrandit avec le temps : potager dehors, tour radio, puis un village fortifié.', 'Le vrai but d’une longue partie : ressortir.', 3, true],
+  ['long', 'Une recherche profonde', 'Un arbre de 30 projets en 3 étages : des bases (filtres) aux technologies rares (prothèses, purificateur d’air, drone de reconnaissance).', 'Quelque chose à débloquer pendant 200 jours.', 2, false],
+  ['long', 'Les grandes expéditions', 'Des voyages de plusieurs jours vers des lieux lointains, avec camp avancé, radio, retour incertain, et des trouvailles qui changent tout.', 'Des récits d’aventure au milieu de la gestion.', 2, false],
+  ['long', 'Une place de marché', 'Le bunker attire des caravanes ; on fixe des prix, on ouvre un comptoir, on bat sa propre monnaie de bunker.', 'L’économie devient un jeu dans le jeu.', 2, false],
+  ['long', 'Gouverner pour de vrai', 'Une constitution à écrire, des élections, des partis qui se forment, un conseil qui peut bloquer vos décisions.', 'La politique grandit avec la population.', 2, false],
+  ['long', 'Spécialiser son bunker', 'Au jour 60, choisir une voie : forteresse, laboratoire, ferme, refuge pour tous. Chacune débloque ses salles, ses événements, ses fins.', 'Deux longues parties ne finissent jamais pareil.', 2, false],
+  ['gen', 'Vieillir et transmettre', 'Les habitants vieillissent, perdent en force, gagnent en sagesse, meurent de vieillesse. Un maître forme un apprenti avant de partir.', 'Le temps long a un poids, et une beauté.', 2, true],
+  ['gen', 'Les dynasties', 'Un arbre généalogique : familles fondatrices, alliances, rivalités qui se transmettent, nom de famille qui pèse dans les votes.', 'On suit des lignées, plus seulement des personnes.', 2, false],
+  ['gen', 'Le successeur du directeur', 'Votre directeur vieillit, peut tomber malade ou être renversé. Il faut préparer un héritier ; la partie continue avec lui, et ses défauts.', 'Une partie peut durer plus longtemps qu’une vie.', 2, true],
+  ['gen', 'Des traditions qui naissent', 'La communauté invente ses fêtes à partir de son histoire : le jour du premier mort, la nuit de la grande brèche, l’anniversaire de l’ouverture.', 'La partie fabrique sa propre culture.', 1, false],
+  ['gen', 'Les enfants du bunker', 'Ceux qui sont nés sous terre n’ont jamais vu le ciel : ils inventent des légendes, ont peur de sortir, ou rêvent de la surface plus que tous.', 'Une génération qui ne pense pas comme la vôtre.', 1, false],
+  ['monde', 'Les ères du monde', 'Le monde dehors avance par grandes étapes : chaos, accalmie, reconstruction, nouveaux États. Chaque ère change les menaces, les visiteurs, le commerce.', 'Le jour 200 ne ressemble pas au jour 20.', 3, false],
+  ['monde', 'Des menaces qui grandissent', 'Les hordes mutent, les pillards s’organisent en armée, une faction veut votre bunker. La menace monte avec vos défenses.', 'Il faut toujours une marche d’avance.', 2, false],
+  ['monde', 'Maîtriser le rythme', 'Avance rapide jusqu’au prochain événement, résumé de la semaine, file des choses à régler. Une partie de 300 jours ne doit jamais s’enliser.', 'La condition pour qu’une longue partie reste un plaisir.', 1, true],
+  ['social', 'La carte postale du bunker', 'Un bouton qui fabrique une belle image en coupe du bunker, avec le jour, la population et une phrase, prête à envoyer.', 'Le jeu se montre, et donne envie à d’autres.', 1, false],
+  ['social', 'Le classement entre amis', 'Un fichier de scores à s’échanger : on importe celui d’un collègue, et son nom apparaît dans le classement, jour par jour.', 'La comparaison donne envie de relancer.', 2, false],
+  ['social', 'Visiter le bunker d’un ami', 'Importer la sauvegarde d’un autre et se promener dans son bunker, sans rien toucher, pour voir comment il s’y est pris.', 'Apprendre des autres, et s’en inspirer.', 2, false],
+  ['social', 'Le film de la partie', 'À tout moment, revoir sa partie en accéléré : le bunker qui se creuse, la population qui monte et descend, les grands événements.', 'Le plaisir de revoir le chemin parcouru.', 2, false],
+  ['surprise', 'Des habitants légendaires', 'Une chance sur cinquante qu’un arrivant soit hors du commun : ancienne astronaute, chef étoilé, chirurgien de guerre, avec un talent unique.', 'Chaque coup à la porte peut être un jackpot.', 1, true],
+  ['surprise', 'Des objets rares', 'Trouvés en sortie : graines anciennes, radio militaire, carte d’un dépôt secret, guitare, un chat. Chacun a un effet et une histoire.', 'On sort pour chercher, pas seulement pour survivre.', 1, true],
+  ['surprise', 'Des moments rarissimes', 'Une aurore boréale vue au périscope, un avion qui passe, un message venu d’un autre continent, un arc-en-ciel au-dessus des ruines.', 'Des instants qu’on raconte.', 1, false],
+  ['surprise', 'Un animal', 'Un chat ou un chien adopté : il suit ses préférés, remonte le moral, prévient d’un danger, et peut mourir.', 'L’attachement immédiat, à peu de frais.', 1, true],
+  ['surprise', 'La capsule du jour 1', 'Le jour de la fermeture, chacun glisse un objet ou un mot dans une capsule, à ouvrir au jour 100.', 'Un rendez-vous qu’on veut tenir.', 1, false],
+  ['but', 'La série de jours parfaits', 'Chaque jour sans mort, sans faim et sans panne allonge une série, avec un bonus qui grandit. Une erreur la remet à zéro.', 'On ne veut pas casser sa série.', 1, true],
+  ['but', 'Les défis de la radio', 'Une voix propose un marché : « tenez trois jours sans courant et nous vous ravitaillons », « gardez ce blessé en vie ».', 'Des objectifs surprises, avec une vraie récompense.', 1, false],
+  ['but', 'La note du directeur', 'Chaque soir, les habitants vous donnent une note de A à F avec une phrase. La moyenne de la semaine s’affiche.', 'Un retour immédiat sur sa façon de diriger.', 1, false],
+  ['attache', 'Nommer les choses', 'Renommer les habitants, leur donner un surnom, baptiser les salles (« la serre de Lucas »). Les noms apparaissent dans les nouvelles.', 'Ce qu’on a nommé, on y tient.', 1, false],
+  ['attache', 'Les conversations', 'Un habitant demande à vous parler : quelques répliques à choisir, qui changent sa confiance, son moral, parfois une décision.', 'On découvre les gens en leur parlant.', 2, true],
+  ['attache', 'Les talents cachés', 'Avec le temps, on découvre qu’un tel joue du piano (soirées), qu’une autre sait souder (réparations), qu’un enfant dessine (moral).', 'Chaque habitant peut surprendre.', 1, false],
+  ['histoire', 'Les lettres trouvées', 'En sortie, des lettres et journaux qui racontent, par fragments, ce qui est arrivé à la ville. On les collectionne pour reconstituer l’histoire.', 'Une énigme à compléter, partie après partie.', 1, false],
+  ['histoire', 'La porte scellée', 'En creusant au plus profond, on tombe sur une porte qui était déjà là. Que garde-t-elle ? Il faut des semaines pour l’ouvrir.', 'Un mystère qui tient toute une partie.', 2, true],
+  ['histoire', 'Les prophéties', 'La secte annonce des événements. Parfois, ils arrivent vraiment, et la secte grandit ; parfois non, et elle vacille.', 'Le doute, et un pouvoir qui monte.', 1, false],
+  ['rejouer', 'Le mode 7 jours', 'Une partie courte : sept jours, un score, un classement à part. Dix minutes pour se faire plaisir.', 'Une partie quand on n’a pas le temps.', 1, true],
+  ['rejouer', 'Des apparences à débloquer', 'Couleurs des murs, uniformes, logo du bunker, musique du bar, gagnés au fil des parties et des succès.', 'Un bunker qui vous ressemble.', 1, false],
+  ['rejouer', 'L’épilogue des habitants', 'À la fin d’une partie, une ligne pour chacun : ce qu’il est devenu, ce qu’on a dit de lui.', 'Une fin qui donne envie d’écrire une autre histoire.', 1, false],
+  ['neuf', 'Le scénario mixte', 'Bombes et zombies à la fois, débloqué après avoir tenu 60 jours dans chacun.', 'Un défi de plus pour ceux qui maîtrisent.', 2, false],
+  ['neuf', 'Commencer en pleine crise', 'Sauter l’Avant : le bunker est à moitié construit, la porte vient de se fermer, et il faut se débrouiller.', 'Un départ qui change tout, et plus rapide.', 1, false],
+  ['long', 'Creuser plus profond', 'Jusqu’à −12 : nappe d’eau, roche chaude, ruines anciennes, chaque palier avec ses risques et ses trésors.', 'Il y a toujours un étage de plus à découvrir.', 2, false],
+  ['long', 'Une filiale', 'Fonder un second bunker plus loin, avec une partie de vos habitants, et le gérer à distance par radio.', 'Une partie longue qui se ramifie.', 3, false],
+  ['long', 'Les projets de prestige', 'Un musée du monde d’avant, une bibliothèque, un orchestre : des projets qui ne nourrissent personne, mais qui donnent un sens.', 'Construire pour la beauté, pas seulement pour survivre.', 1, false],
+  ['gen', 'Ce qu’on enseigne', 'Choisir les valeurs enseignées à l’école : obéissance, entraide, débrouille, foi. Les enfants devenus adultes se comportent en conséquence.', 'Les choix d’aujourd’hui façonnent le bunker de demain.', 2, false],
+  ['monde', 'La surface qui guérit', 'Au fil des mois, la radiation baisse, la végétation revient, des animaux réapparaissent ; on le voit au périscope et sur la carte.', 'L’espoir qui grandit avec la partie.', 2, true],
+  ['monde', 'Les rumeurs', 'Des bruits circulent dans le bunker, vrais ou faux : une réserve cachée, un traître, un sauvetage. Les démentir ou les laisser courir.', 'De la vie sociale, et de la manipulation.', 1, false],
+  ['tension', 'Les nuits dangereuses', 'Certaines nuits, la lumière attire : couper le courant, au risque des machines et des malades, ou garder la lumière.', 'Un choix dur, récurrent, toujours différent.', 1, false],
+  ['ux', 'Un tutoriel joué', 'Dix minutes guidées par un habitant : creuser, poser une salle, affecter, passer la première nuit. On apprend en jouant, pas en lisant.', 'Les premières minutes décident si on revient.', 2, true],
+  ['ux', 'Des chiffres qui s’expliquent', 'Au survol d’un indicateur, d’où il vient et où il part : « eau −90 L/j : serres 46, sanitaires 27, élevage 34 ; station +114 ».', 'On comprend sans chercher.', 1, true],
+  ['ux', 'Des courbes sur 30 jours', 'Dans le bureau, l’évolution des vivres, de l’eau, du moral et de la population, avec les grands événements marqués.', 'Voir venir les problèmes avant qu’ils arrivent.', 1, true],
+  ['ux', 'Une file d’alertes', 'Les alertes rangées par urgence, avec un bouton « aller voir » qui centre la vue sur la salle ou la personne concernée.', 'Agir au bon endroit, tout de suite.', 1, true],
+  ['ux', 'Tous les raccourcis', 'Chaque action au clavier, et une aide (touche H) toujours à jour : vitesse, panneaux, construire, affecter.', 'Le confort des joueurs réguliers.', 1, false],
+  ['ux', 'La pause automatique', 'Le jeu se met en pause tout seul sur un événement grave (brèche, mort, bombe), option à régler.', 'On ne rate plus rien en regardant ailleurs.', 1, false],
+  ['ux', 'Les calques', 'Un bouton qui colore les salles selon l’électricité, l’eau, la radiation, le bruit ou le moral de ceux qui y sont.', 'Le bunker se lit comme une carte.', 2, true],
+  ['ux', 'Retrouver les gens', 'Un clic sur « malades », « sans poste » ou « à bout » : ils clignotent à l’écran, et la liste les montre.', 'Moins de temps à chercher, plus à décider.', 1, false],
+  ['ux', 'Annuler', 'Annuler la dernière construction ou affectation pendant quelques secondes.', 'On ose essayer.', 1, false],
+  ['ux', 'Glisser-déposer', 'Prendre un habitant à la souris et le poser dans une salle pour l’y affecter.', 'Le geste le plus naturel du genre.', 2, true],
+  ['ux', 'Des modèles d’organisation', 'Enregistrer une affectation complète (« équipe de crise », « nuit calme ») et la rappeler d’un clic.', 'Moins de répétition dans une longue partie.', 2, false],
+  ['ux', 'Jouer sur téléphone', 'Une version tactile : gestes pour la caméra, panneaux en plein écran, boutons plus grands.', 'Jouer dans le train, cinq minutes.', 3, false],
+  ['ux', 'Des textes plus courts', 'Chaque fenêtre en trois lignes au plus, des boutons qui commencent par un verbe, les chiffres en gras.', 'On lit vite, on décide vite.', 1, false],
+  ['ux', 'Accessibilité', 'Mode daltonien, taille du texte, contraste renforcé, sans clignotements.', 'Personne n’est laissé dehors.', 1, false],
+  ['ux', 'Revenir d’un jour', 'Des sauvegardes automatiques chaque matin, et un bouton pour revenir à la veille après une catastrophe.', 'Une erreur ne ruine plus une partie de 100 jours.', 1, false],
+  ['gp', 'Des priorités plutôt que des affectations', 'Chaque poste reçoit une priorité (haute, normale, basse) ; les habitants s’y répartissent seuls selon leur métier.', 'Gérer un bunker de 60, pas 60 personnes.', 2, true],
+  ['gp', 'Une file de travaux pilotée', 'Réordonner les chantiers, réserver des ouvriers, mettre un chantier en pause.', 'Construire selon son plan, pas selon l’ordre des clics.', 1, false],
+  ['gp', 'Des consignes automatiques', 'Des règles simples : « si l’eau passe sous 500 L, deux personnes à la station », « si la horde dépasse 20, tout le monde aux armes ».', 'Le bunker tourne seul, le directeur décide.', 2, true],
+  ['gp', 'Des brèches tactiques', 'Lors d’une brèche, placer ses défenseurs, fermer des portes, sacrifier une aile, en quelques secondes.', 'La défense devient un vrai moment de jeu.', 3, false],
+  ['gp', 'Fabriquer', 'Des recettes : filtres, vêtements, outils, médicaments à partir de pièces, de tissu, de plantes.', 'Chaque ressource a plusieurs usages.', 2, false],
+  ['gp', 'Équiper les habitants', 'Outils, armes, combinaisons, lunettes : ils changent le rendement, la sécurité en sortie, la défense.', 'Préparer son équipe avant une sortie.', 2, false],
+  ['gp', 'Des métiers qui progressent', 'Plus on pratique, plus on devient bon : apprenti, compagnon, maître, avec le rendement qui suit.', 'Garder ses meilleurs éléments compte.', 1, true],
+  ['gp', 'Des besoins plus fins', 'Chacun a ses besoins : intimité, foi, loisir préféré, solitude. Les combler ou non change son moral.', 'Chaque personne se gère un peu différemment.', 2, false],
+  ['gp', 'Rationner par personne', 'Des parts différentes pour les enfants, les malades, les travailleurs de force, les prisonniers.', 'Des arbitrages fins, et moraux.', 1, false],
+  ['gp', 'Délester le courant', 'Quand le courant manque, choisir l’ordre dans lequel les salles s’éteignent.', 'Une crise d’électricité se pilote.', 2, false],
+  ['gp', 'La météo dehors', 'Vent radioactif, brouillard, pluie acide, beau temps : elle change le risque et le butin des sorties.', 'Choisir le bon moment pour sortir.', 1, false],
+  ['gp', 'Négocier à la porte', 'Interroger, fouiller, poser des questions pièges à ceux qui frappent : un petit jeu de déduction.', 'Chaque arrivée devient une scène.', 2, false],
+  ['gp', 'Des votes en campagne', 'Les grandes décisions passent au vote ; des habitants font campagne, on peut convaincre, promettre, menacer.', 'La démocratie, avec ses coulisses.', 2, false],
+  ['gp', 'Des cloisons libres', 'Découper soi-même les espaces : murs, portes, salles de taille libre dans les cases creusées.', 'Chaque bunker a vraiment son plan.', 3, false],
+  ['gp', 'Des niveaux de difficulté', 'Facile, normal, difficile au départ, ou un réglage qui s’adapte à la façon de jouer.', 'Chacun trouve son défi.', 1, true] ];
+const AX = 'dddddbddddbddddrrrrrbbddbbbbdb' + 'rrrrbrrrbrrrrrrddddddddddddddd' + 'rrbbbbdddddddddbddrrrrrddddddb' + 'rbdbbbbdbbdbbbbdddbddddddbbdbr';   // r : envie de recommencer, d : envie de faire durer, b : les deux
+IDEAS.forEach((i, n) => i[6] = AX[n]);
+const AXL = { r: ['↻ recommencer', '#8ab4e0'], d: ['∞ faire durer', '#c89ae0'], b: ['↻ ∞ les deux', '#b0b8c8'] };
+const EFF = { 1: ['e1', 'effort faible'], 2: ['e2', 'effort moyen'], 3: ['e3', 'effort élevé'] };
+// Idées déjà en place dans le jeu : leurs numéros, tenus à jour à chaque implémentation (la carte passe en gris).
+const FAITES = [];
+// --- les cases cochées : gardées dans le navigateur, et écrites dans idees-choix.json (à côté de cette page)
+const LS = 'abri0-idees-retenues', KEPT = new Set(JSON.parse(localStorage.getItem(LS) || '[]'));
+const LSN = 'abri0-idees-notes', NOTES = JSON.parse(localStorage.getItem(LSN) || '{}');   // { numéro : texte }
+let fileH = null, fileState = 'aucun', lastSave = null;
+const idb = (mode, fn) => new Promise((ok, ko) => { const r = indexedDB.open('abri0-idees', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => { const tx = r.result.transaction('h', mode), q = fn(tx.objectStore('h')); tx.oncomplete = () => ok(q && q.result); tx.onerror = () => ko(tx.error); }; r.onerror = () => ko(r.error); });
+function payload() {
+  const pick = s => IDEAS.map((i, k) => ({ n: k + 1, titre: i[1], famille: (FAMS.find(f => f[0] === i[0]) || [])[1] })).filter(x => s.has(x.n));
+  const notes = Object.entries(NOTES).filter(([, t]) => t.trim()).map(([n, t]) => ({ n: +n, titre: (IDEAS[n - 1] || [])[1], note: t.trim() })).sort((a, b) => a.n - b.n);
+  return JSON.stringify({ maj: new Date().toISOString(), retenues: pick(KEPT), notes, faites: pick(new Set(FAITES)) }, null, 2);
+}
+async function writeFile() {
+  if (!fileH) return;
+  try { if ((await fileH.queryPermission({ mode: 'readwrite' })) !== 'granted') { fileState = 'reconnecter'; renderSave(); return; }
+    const w = await fileH.createWritable(); await w.write(payload()); await w.close(); fileState = 'ok'; lastSave = new Date(); } catch (e) { fileState = 'erreur'; console.warn(e); }
+  renderSave();
+}
+async function linkFile() {
+  try {
+    if (fileH && (await fileH.requestPermission({ mode: 'readwrite' })) === 'granted') { await mergeFromFile(); await writeFile(); return; }
+    const [h] = await window.showOpenFilePicker({ types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }], excludeAcceptAllOption: false });
+    fileH = h; await idb('readwrite', s => s.put(h, 'json')); await mergeFromFile(); await writeFile();
+  } catch (e) { if (e.name !== 'AbortError') { fileState = 'erreur'; console.warn(e); renderSave(); } }
+}
+async function mergeFromFile() {   // ce qui est déjà dans le fichier s'ajoute aux cases cochées
+  try { const t = await (await fileH.getFile()).text(); const d = t.trim() ? JSON.parse(t) : {}; for (const x of d.retenues || []) KEPT.add(x.n); for (const x of d.notes || []) if (!NOTES[x.n]) NOTES[x.n] = x.note; localStorage.setItem(LS, JSON.stringify([...KEPT])); localStorage.setItem(LSN, JSON.stringify(NOTES)); render(); } catch (e) {}
+}
+function download() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([payload()], { type: 'application/json' })); a.download = 'idees-choix.json'; a.click(); }
+let noteT = 0;
+function setNote(n, t, el) { if (t.trim()) NOTES[n] = t; else delete NOTES[n]; localStorage.setItem(LSN, JSON.stringify(NOTES)); el.closest('.idea').classList.toggle('noted', !!t.trim()); clearTimeout(noteT); noteT = setTimeout(() => { writeFile(); renderSave(); }, 600); }
+function toggleKeep(n, on) { on ? KEPT.add(n) : KEPT.delete(n); localStorage.setItem(LS, JSON.stringify([...KEPT])); render(); writeFile(); }
+function renderSave() {
+  const api = 'showOpenFilePicker' in window;
+  const st = { aucun: ['warn', api ? 'Fichier JSON pas encore relié : les cases sont gardées dans ce navigateur.' : 'Ce navigateur ne peut pas écrire de fichier : utilisez « Télécharger le JSON ».'],
+    reconnecter: ['warn', 'Le navigateur demande de confirmer l’accès au fichier.'], ok: ['ok', `✔ Enregistré dans idees-choix.json${lastSave ? ' à ' + lastSave.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : ''}`], erreur: ['warn', 'Écriture impossible : reliez le fichier à nouveau.'] }[fileState];
+  const nn = Object.values(NOTES).filter(t => t.trim()).length;
+  document.getElementById('save').innerHTML = `<span><b>${KEPT.size}</b> idée${KEPT.size > 1 ? 's' : ''} retenue${KEPT.size > 1 ? 's' : ''} · <b>${nn}</b> note${nn > 1 ? 's' : ''} · <b>${FAITES.length}</b> déjà en place</span><span class="st ${st[0]}">${st[1]}</span>`
+    + (api && fileState !== 'ok' ? `<button id="lk">${fileH ? '↻ Reconnecter idees-choix.json' : '📎 Relier idees-choix.json'}</button>` : '') + `<button id="dl">⬇ Télécharger le JSON</button>`;
+  const lk = document.getElementById('lk'); if (lk) lk.onclick = linkFile; document.getElementById('dl').onclick = download;
+}
+(async () => { try { fileH = await idb('readonly', s => s.get('json')); if (fileH) { fileState = (await fileH.queryPermission({ mode: 'readwrite' })) === 'granted' ? 'ok' : 'reconnecter'; if (fileState === 'ok') await writeFile(); } } catch (e) {} renderSave(); })();
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+let cur = 'all';
+function render() {
+  renderSave();
+  document.getElementById('nav').innerHTML = [['all', `Toutes (${IDEAS.length})`], ['kept', `☑ Retenues (${KEPT.size})`], ['noted', '✎ Avec une note'], ['done', '✔ Déjà en place'], ['star', '★ Prioritaires'], ['ax-r', '↻ Envie de recommencer'], ['ax-d', '∞ Envie de faire durer'], ...FAMS.map(f => [f[0], f[1]])].map(([k, l]) => `<button class="${cur === k ? 'on' : ''}" data-k="${k}">${l}</button>`).join('');
+  document.querySelectorAll('#nav button').forEach(b => b.onclick = () => { cur = b.dataset.k; render(); });
+  let n = 0; const num = new Map(IDEAS.map(i => [i, ++n]));
+  const card = i => { const n = num.get(i), done = FAITES.includes(n), kept = KEPT.has(n), note = NOTES[n] || ''; return `<div class="idea ${i[5] ? 'star' : ''} ${kept ? 'kept' : ''} ${done ? 'done' : ''} ${note.trim() ? 'noted' : ''}"><h3><b>${n}</b>${i[1]}</h3><p>${i[2]}</p><p class="why">${i[3]}</p><div class="meta"><span class="tag ${EFF[i[4]][0]}">${EFF[i[4]][1]}</span><span class="tag" style="color:${AXL[i[6]][1]}">${AXL[i[6]][0]}</span>${i[5] ? '<span class="tag top">★ prioritaire</span>' : ''}</div><label class="keep"><input type="checkbox" data-n="${n}" ${kept ? 'checked' : ''}> ${kept ? 'Retenue' : 'Je retiens'}</label><textarea class="note" data-note="${n}" rows="${note ? Math.min(6, note.split(String.fromCharCode(10)).length + 1) : 1}" placeholder="Une note sur cette idée…">${esc(note)}</textarea></div>`; };
+  const ax = cur.startsWith('ax-') ? cur.slice(3) : null, all = ['all', 'star', 'kept', 'done', 'noted'].includes(cur) || ax;
+  const fams = all ? FAMS : FAMS.filter(f => f[0] === cur);
+  document.getElementById('main').innerHTML = fams.map(([k, t, d]) => { const list = IDEAS.filter(i => i[0] === k && (cur !== 'star' || i[5]) && (!ax || i[6] === ax || i[6] === 'b') && (cur !== 'kept' || KEPT.has(num.get(i))) && (cur !== 'done' || FAITES.includes(num.get(i))) && (cur !== 'noted' || (NOTES[num.get(i)] || '').trim())); return list.length ? `<section><h2>${t}</h2><p>${d}</p><div class="grid">${list.map(card).join('')}</div></section>` : ''; }).join('')
+    + `<div class="pick"><h2>Par où commencer</h2>Trois critères qui ne désignent pas les mêmes idées :<ol>
+      <li><b>Le plus rentable</b> (effet sur l’envie de rejouer pour l’effort) : contrats du jour (1), paliers de survie (2), débloquages entre les parties (16). Ensemble, c’est la boucle « encore une partie ».</li>
+      <li><b>Le plus visible</b> : le son (21) et les bulles de pensée (22), quelques heures chacun.</li>
+      <li><b>Ce qui débloque la suite</b> : les secrets des habitants (6) et les événements qui s’enchaînent (11) nourrissent ensuite le journal intime, le traître, les factions et les dilemmes.</li></ol>
+      Proposition de lot 21 : 1 + 2 + 16 ; lot 22 : 21 + 22 ; lot 23 : 6 + 11.
+      <h2 style="margin-top:18px">Les deux envies, ensemble</h2>Recommencer et faire durer tirent dans des sens opposés : une partie courte veut de la variété au départ, une partie longue veut de la profondeur à l’arrivée. Les idées qui servent les deux sont les plus précieuses :<ol>
+      <li><b>Le bunker hérité</b> (35) et <b>les revenants</b> (41) : une longue partie nourrit les suivantes.</li>
+      <li><b>Les succès</b> (39) : certains demandent de recommencer (« finir avec que des riches »), d’autres de durer (« tenir 300 jours »).</li>
+      <li><b>Le successeur du directeur</b> (55) avec <b>maîtriser le rythme</b> (60) : la condition pour qu’une partie de 300 jours reste jouable.</li></ol>
+      <b>Pour donner envie de recommencer</b>, le trio le moins cher : choisir son équipe (33), cartes d’atout (38), succès (39). <b>Pour faire durer</b> : maîtriser le rythme (60) d’abord, car sans lui une longue partie s’enlise, puis vieillir et transmettre (53) et les grands chantiers (46).<br><b>Confort et mécaniques</b> : des chiffres qui s’expliquent (92), une file d’alertes (94) et des courbes (93) coûtent peu et changent la lecture du jeu ; puis des priorités plutôt que des affectations (106) et des métiers qui progressent (112), indispensables dès que la population grandit.</div>`;
+  document.querySelectorAll('[data-n]').forEach(c => c.onchange = () => toggleKeep(+c.dataset.n, c.checked));
+  document.querySelectorAll('[data-note]').forEach(t => t.oninput = () => setNote(+t.dataset.note, t.value, t));
+}
+render();
+</script>
+</body>
+</html>
