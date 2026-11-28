@@ -471,6 +471,45 @@
   body.phone #notifs{top:calc(env(safe-area-inset-top) + 100px)!important;bottom:auto!important;left:8px!important;right:8px!important;width:auto;flex-direction:column} body.phone #notifs > :nth-child(n+2){display:none}
   body.phone.hudOpen #notifs,body.phone.hudOpen #nextStep,body.phone #mPose:not([hidden]) ~ #notifs{display:none}
   body.phone #modal{top:auto!important;bottom:0!important;left:0!important;transform:none!important;width:100vw!important;max-height:86vh;border-radius:18px 18px 0 0;padding-bottom:calc(env(safe-area-inset-bottom) + 16px)!important}
+  /* ===== téléphone, deuxième passe ===== */
+  #mthumb,#mscrim,#mBubble,#mHelp,#mInstall{display:none}
+  body.phone.phoneRun #mthumb{display:flex;align-items:center;gap:8px;position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:6}
+  body.phone #mthumb #mPlay{width:60px;height:60px;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 0 4px rgba(242,165,49,.25)}
+  body.phone #mthumb #mSpd{height:42px;min-width:58px;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+  body.phone #mtop{padding-top:calc(env(safe-area-inset-top) + 4px)!important;padding-bottom:5px!important}
+  body.phone #mtop .clk b{font-size:19px}
+  body.phone #mtop .r2{margin-top:5px}
+  body.phone .mg{padding:5px 10px 5px 8px;font-size:13.5px}
+  body.phone.sheetOpen #mscrim{display:block;position:fixed;inset:0;z-index:6;background:rgba(5,7,6,.42);animation:fadeIn .2s}
+  body.phone.sheetOpen #mthumb,body.phone.sheetOpen #mzoom{opacity:0;pointer-events:none}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  body.phone #mBubble:not([hidden]){display:block;position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 92px);z-index:9;padding:12px 14px;border-radius:14px;background:#262019;border:1px solid var(--ambre,#f2a531);box-shadow:0 10px 26px rgba(0,0,0,.6);font-size:14px;line-height:1.4;color:#ddd2b8;animation:dropIn .22s ease-out}
+  #mBubble b{display:block;font:800 17px var(--corps);color:var(--ambre,#f2a531);margin-bottom:4px} #mBubble p{margin:0} #mBubble small{display:block;margin-top:6px;color:#8a8070;font-size:11.5px}
+  @keyframes dropIn{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
+  body.phone #notifs .ntf{animation:dropIn .25s ease-out;border-radius:14px!important}
+  /* toucher : la touche s'enfonce */
+  body.phone button,body.phone .mg,body.phone .vbtn{transition:transform .08s,filter .08s} body.phone button:active,body.phone .mg:active,body.phone .vbtn:active{transform:scale(.94);filter:brightness(1.2)}
+  /* dans les tiroirs : plus d'air, des lignes à toucher */
+  body.phone #list,body.phone #dir,body.phone #shop,body.phone #cat,body.phone #fiche,body.phone #build,body.phone .msheet{font-size:15px;line-height:1.45}
+  body.phone #shop button,body.phone #dir button,body.phone #list button,body.phone #build button,body.phone #cat button{min-height:42px}
+  body.phone #shop h3,body.phone #dir h3,body.phone #list h3{font-size:19px}
+  /* la carte d'une salle */
+  #mRoom .rc-body h4{font:800 26px var(--stencil,Georgia);margin:0 0 4px;color:var(--email,#ece4cf)} #mRoom .rc-body h4 small{font:700 14px var(--corps);color:var(--ambre,#f2a531);margin-left:8px}
+  #mRoom .rc-body .rl{font-size:15px;color:#ddd2b8;margin-bottom:8px} #mRoom .rc-body .st{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0} #mRoom .rc-body .nx{display:none}
+  #mRoom .rc-act{display:grid;gap:8px;margin-top:12px}
+  #mRoom .rc-act button{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px;border-radius:14px;border:1px solid #0b0d0c;background:linear-gradient(180deg,#3a4640,#262e2a);color:var(--email,#ece4cf);text-align:left}
+  #mRoom .rc-act .rc-up:not([disabled]){background:linear-gradient(180deg,#f2b84a,#d8902a);color:#14110c} #mRoom .rc-act .rc-up:not([disabled]) small{color:#3a2a10}
+  #mRoom .rc-act button[disabled]{opacity:.55} #mRoom .rc-act i{font-style:normal;font-size:24px} #mRoom .rc-act b{display:block;font:800 16px var(--corps)} #mRoom .rc-act small{font-size:12.5px;color:#b8ac90}
+  /* la première fois */
+  body.phone #mHelp{display:grid;place-items:center;position:fixed;inset:0;z-index:20;background:rgba(5,7,6,.78);padding:20px;animation:fadeIn .25s}
+  #mHelp .hc{width:100%;max-width:380px;background:linear-gradient(180deg,#2a332e,#1a201c);border:1px solid #4a5650;border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+  #mHelp h3{margin:0 0 14px;font:800 30px var(--stencil,Georgia);color:var(--ambre,#f2a531);text-align:center}
+  #mHelp .hg{display:grid;grid-template-columns:1fr 1fr;gap:10px} #mHelp .hg div{background:#1c2320;border:1px solid #34403a;border-radius:14px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:2px}
+  #mHelp .hg i{font-style:normal;font-size:34px} #mHelp .hg b{font:800 16px var(--corps);color:var(--email,#ece4cf)} #mHelp .hg span{font-size:12.5px;color:#a89a80}
+  #mHelp button{width:100%;margin-top:16px;min-height:54px;border:none;border-radius:14px;background:var(--ambre,#f2a531);color:#14110c;font:800 18px var(--corps)}
+  body.phone.phoneRun #mInstall{display:flex;align-items:center;gap:10px;position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 96px);z-index:7;padding:12px;border-radius:16px;background:#1e2a33;border:1px solid #4a86a8;box-shadow:0 10px 26px rgba(0,0,0,.6);animation:dropIn .3s}
+  #mInstall>i{font-style:normal;font-size:30px} #mInstall b{display:block;font:800 15px var(--corps);color:#cfe4f0} #mInstall small{font-size:12.5px;color:#a8c0cc;line-height:1.35} #mInstall .sh{color:#fff;font-weight:700;white-space:nowrap}
+  #mInstall button{width:36px;height:36px;border-radius:10px;border:1px solid #4a86a8;background:none;color:#cfe4f0;flex:none}
   /* téléphone et tablette */
   html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
   #c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -6368,10 +6407,6 @@ function phoneInit() {
   $('mGauges').onclick = () => document.body.classList.toggle('hudOpen');
   z.querySelectorAll('[data-z]').forEach(b => b.onclick = () => zoomBy(+b.dataset.z));
   tab.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => phoneTab(b.dataset.tab));
-  // un tiroir se ferme en le tirant vers le bas par sa poignée
-  let sw = null;
-  document.addEventListener('touchstart', e => { const sh = e.target.closest('.msheet, #list, #dir, #shop, #cat, #fiche, #build, #hot'); if (!sh || !document.body.classList.contains('phone')) return; const r = sh.getBoundingClientRect(), y = e.touches[0].clientY; if (y - r.top < 22) sw = { sh, y }; }, { passive: true });
-  document.addEventListener('touchend', e => { if (!sw) return; const dy = e.changedTouches[0].clientY - sw.y, id = sw.sh.id; sw = null; if (dy > 50 || Math.abs(dy) < 6) { if (SHEETS[id]) SHEETS[id](); phoneRender(); } }, { passive: true });
   addEventListener('resize', () => document.body.classList.toggle('phone', PHONE_UI()));
 }
 function phoneTab(k) {
@@ -6423,6 +6458,7 @@ function phoneRender() {
   // la touche active, les pastilles
   const act = sheetOpen('hot') || (sheetOpen('build')) ? 'hot' : sheetOpen('list') || sheetOpen('shop') ? 'people' : sheetOpen('dir') ? 'dir' : sheetOpen('mAlerts') ? 'mAlerts' : sheetOpen('mMore') ? 'mMore' : '';
   document.querySelectorAll('#mtab [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === act));
+  document.body.classList.toggle('sheetOpen', Object.keys(SHEETS).some(sheetOpen) || !!state.modal);
   const pb = document.querySelector('#mtab [data-tab="people"]'); pb.querySelector('i').textContent = AV() ? '💰' : '👥'; pb.querySelector('span').textContent = AV() ? 'Préparatifs' : 'Habitants';
   const bd = document.querySelector('#mtab [data-tab="mAlerts"] .bdg'); bd.hidden = !notifUnread; bd.textContent = notifUnread > 9 ? '9+' : notifUnread;
   // la bande de pose
@@ -6436,6 +6472,67 @@ function phoneRender() {
   } else { pose.hidden = true; pose.dataset.k = ''; }
 }
 setTimeout(() => { phoneInit(); phoneRender(); }, 0);
+
+// =====================================================================
+//  Téléphone, deuxième passe (28/11) : le pouce, l'élan, les cartes, la première fois
+// =====================================================================
+function openRoomCard(rm, x, y) {
+  closeSheets(); let el = $('mRoom');
+  if (!el) { el = document.createElement('div'); el.id = 'mRoom'; el.className = 'pnl msheet'; document.body.appendChild(el); SHEETS.mRoom = () => { $('mRoom').hidden = true; }; }
+  const n = nextLvTxt(rm), up = SITES.some(q => q.kind === 'rup' && q.room === rm.id);
+  el.innerHTML = `<div class="rc-body">${roomTipHtml(rm)}</div><div class="rc-act">`
+    + (n ? `<button class="rc-up" ${!n.ok || up ? 'disabled' : ''}><i>⭐</i><span><b>${up ? 'Amélioration en cours' : 'Améliorer'}</b><small>${up ? '' : `niveau ${n.lv} : ${n.txt} · ${n.price}${n.ok ? '' : ' — pas assez'}`}</small></span></button>` : `<button disabled><i>⭐</i><span><b>Niveau maximum</b></span></button>`)
+    + `<button class="rc-see"><i>🔍</i><span><b>Voir la salle</b><small>de près, avec ses habitants</small></span></button></div>`;
+  el.hidden = false; phoneRender();
+  const u = el.querySelector('.rc-up'); if (u) u.onclick = () => { queueRoomUp(rm); notify(`${BUILD[rm.type].nom} : amélioration lancée.`, 'ok', '⭐'); el.hidden = true; phoneRender(); };
+  el.querySelector('.rc-see').onclick = () => { el.hidden = true; const r = roomUnder(x, y); if (r) enterRoom(r); phoneRender(); };
+}
+// le pouce : lecture et vitesse en bas à gauche
+function thumbInit() {
+  const t = document.createElement('div'); t.id = 'mthumb'; document.body.appendChild(t);
+  t.appendChild($('mPlay')); t.appendChild($('mSpd'));
+  // une jauge touchée : ce qu'elle veut dire
+  $('mGauges').onclick = e => {
+    const g = e.target.closest('.mg'); if (!g) return;
+    if (g.classList.contains('more')) { document.body.classList.toggle('hudOpen'); return; }
+    const k = { '🍞': 'vivres', '💧': 'eau', '⚡': 'elec', '🌬': 'air', '☺': 'moral', '🙂': 'moral', '☢': 'dose', '🧟': 'horde', '⚖': 'legit', '⛽': 'carburant', '🧼': 'hyg', '⭐': 'prestige' }[g.querySelector('i').textContent.trim()];
+    const G = k && GAUGES[k], b = $('mBubble');
+    if (!G) { document.body.classList.toggle('hudOpen'); return; }
+    b.innerHTML = `<b>${G.ic} ${G.nom} : ${g.textContent.replace(G.ic, '').trim()}</b><p>${G.why}</p><small>Touchez pour fermer</small>`; b.hidden = false;
+    clearTimeout(b.t); b.t = setTimeout(() => { b.hidden = true; }, 9000);
+  };
+  const b = document.createElement('div'); b.id = 'mBubble'; b.hidden = true; b.onclick = () => { b.hidden = true; }; document.body.appendChild(b);
+  // le voile derrière un tiroir : un toucher le ferme
+  const sc = document.createElement('div'); sc.id = 'mscrim'; sc.onclick = () => { closeSheets(); if (state.modal) return; phoneRender(); }; document.body.appendChild(sc);
+  // le tiroir suit le doigt quand on le tire par sa poignée
+  let dr = null;
+  document.addEventListener('touchstart', e => { const sh = e.target.closest('.msheet, #list, #dir, #shop, #cat, #fiche, #build, #hot'); if (!sh || !document.body.classList.contains('phone')) return; const r = sh.getBoundingClientRect(), y = e.touches[0].clientY; if (y - r.top < 40 || sh.scrollTop <= 0 && y - r.top < 90) dr = { sh, y, dy: 0, tap: y - r.top < 30 }; }, { passive: true });
+  document.addEventListener('touchmove', e => { if (!dr) return; dr.dy = Math.max(0, e.touches[0].clientY - dr.y); if (dr.dy > 4) { dr.sh.style.transition = 'none'; dr.sh.style.transform = `translateY(${dr.dy}px)`; } }, { passive: true });
+  document.addEventListener('touchend', () => { if (!dr) return; const { sh, dy } = dr, dr_tap = dr.tap; dr = null; sh.style.transition = 'transform .22s cubic-bezier(.2,.8,.3,1)';
+    if (dy > 90 || (dy < 6 && dr_tap)) { sh.style.transform = 'translateY(100%)'; setTimeout(() => { sh.style.transform = ''; sh.style.transition = ''; if (SHEETS[sh.id]) SHEETS[sh.id](); phoneRender(); }, 200); }
+    else { sh.style.transform = ''; setTimeout(() => { sh.style.transition = ''; }, 230); } }, { passive: true });
+  // les notifications : on les chasse vers le haut
+  let nt = null;
+  $('notifs').addEventListener('touchstart', e => { const n = e.target.closest('.ntf'); if (n) nt = { n, y: e.touches[0].clientY }; }, { passive: true });
+  $('notifs').addEventListener('touchend', e => { if (!nt) return; if (e.changedTouches[0].clientY - nt.y < -25) nt.n.remove(); nt = null; }, { passive: true });
+}
+// la première fois sur un téléphone : les gestes, puis l'installation en plein écran
+function phoneFirstRun() {
+  if (!document.body.classList.contains('phone') || !$('intro').hidden) return;
+  if (!localStorage.getItem('abri0-gestes')) {
+    const o = document.createElement('div'); o.id = 'mHelp';
+    o.innerHTML = `<div class="hc"><h3>Prendre en main</h3><div class="hg"><div><i>☝️</i><b>Glisser</b><span>pour parcourir le bunker</span></div><div><i>🤏</i><b>Pincer</b><span>pour zoomer</span></div><div><i>👆</i><b>Toucher</b><span>une salle, un habitant</span></div><div><i>✋</i><b>Appui long</b><span>pour une fiche rapide</span></div></div><button>C’est parti</button></div>`;
+    document.body.appendChild(o); o.querySelector('button').onclick = () => { localStorage.setItem('abri0-gestes', '1'); o.remove(); setTimeout(phoneFirstRun, 600); }; return;
+  }
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (!standalone && !localStorage.getItem('abri0-install')) {
+    const c = document.createElement('div'); c.id = 'mInstall';
+    c.innerHTML = `<i>📲</i><span><b>Jouer en plein écran</b><small>Touchez <span class="sh">⬆︎ Partager</span> puis « Sur l’écran d’accueil » : ABRI 0 s’ouvrira comme une appli, sans barre d’adresse.</small></span><button aria-label="Fermer">✕</button>`;
+    document.body.appendChild(c); c.querySelector('button').onclick = () => { localStorage.setItem('abri0-install', '1'); c.remove(); };
+  }
+}
+setTimeout(() => { if ($('mtop')) thumbInit(); }, 50);
+setInterval(() => { if (!document.getElementById('mHelp') && !document.getElementById('mInstall') && $('intro').hidden && !phoneFirstRun.done) { phoneFirstRun.done = true; setTimeout(phoneFirstRun, 1500); } }, 1000);
 
 // =====================================================================
 const dArc = (a0, a1, r) => { const pt = a => [43 + r*Math.cos(Math.PI*(1 - a)), 42 - r*Math.sin(Math.PI*(1 - a))]; const [x0, y0] = pt(a0), [x1, y1] = pt(a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
@@ -6823,6 +6920,7 @@ addEventListener('mousemove', e => {
 });
 function clickAt(x, y) {   // un clic (ou un tapotement) sur le bunker
   if (state.build && state.view === 'side') { buildClick(x, y); buildHover(x, y); return; }
+  if (document.body.classList.contains('phone') && SIMPLE() && state.view === 'side' && !personAt(x, y)) { const rm = sroomAt(x, y); if (rm && BUILD[rm.type]) { openRoomCard(rm, x, y); return; } }
   const p = personAt(x, y), r = p ? null : roomUnder(x, y);
   if (p) select(p, false);
   else if (r && !(state.room && state.room.id === r.id && state.room.x === r.x)) enterRoom(r);
@@ -6847,7 +6945,7 @@ function pinchOf(t) { const [a, b] = [t[0], t[1]]; return { mx: (a.clientX + b.c
 cv.addEventListener('touchstart', e => {
   e.preventDefault(); const t = e.touches;
   if (t.length === 1) {
-    const a = t[0]; tch = { x: a.clientX, y: a.clientY, cx: cam.x, cy: cam.y, moved: false, long: false, pinch: null };
+    const a = t[0]; inertia = null; tch = { x: a.clientX, y: a.clientY, cx: cam.x, cy: cam.y, moved: false, long: false, pinch: null, hist: [[performance.now(), a.clientX, a.clientY]] };
     tch.lp = setTimeout(() => { if (tch && !tch.moved && !tch.pinch) longPress(a.clientX, a.clientY); }, 450);
     if (state.build && state.view === 'side') buildHover(a.clientX, a.clientY);   // on voit où la salle irait
   } else if (t.length >= 2) {
@@ -6864,6 +6962,7 @@ cv.addEventListener('touchmove', e => {
   const a = t[0], dx = a.clientX - tch.x, dy = a.clientY - tch.y;
   if (Math.hypot(dx, dy) > 10) { tch.moved = true; clearTimeout(tch.lp); }
   if (tch.moved && !tch.pinch) { camGoal = null; cam.x = tch.cx - dx/Z; cam.y = tch.cy - dy/Z; }
+  if (tch.hist) { tch.hist.push([performance.now(), a.clientX, a.clientY]); if (tch.hist.length > 6) tch.hist.shift(); }
 }, { passive: false });
 cv.addEventListener('touchend', e => {
   e.preventDefault(); if (!tch) return;
@@ -6872,9 +6971,15 @@ cv.addEventListener('touchend', e => {
   }
   clearTimeout(tch.lp); const c = e.changedTouches[0];
   if (!tch.moved && !tch.long) clickAt(c.clientX, c.clientY);
+  else if (tch.moved && !tch.pinch && tch.hist && tch.hist.length > 1) {   // on lâche en glissant : la vue continue sur son élan
+    const now = performance.now(), h = tch.hist.filter(q => now - q[0] < 90), a0 = h[0] || tch.hist[0], a1 = tch.hist[tch.hist.length - 1], dt = Math.max(16, a1[0] - a0[0]);
+    const vx = -(a1[1] - a0[1])/dt*1000/Z, vy = -(a1[2] - a0[2])/dt*1000/Z;
+    if (Math.hypot(vx, vy)*Z > 150) inertia = { vx, vy };
+  }
   tch = null;
 }, { passive: false });
 cv.addEventListener('touchcancel', () => { if (tch) clearTimeout(tch.lp); tch = null; });
+let inertia = null;
 for (const g of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(g, e => e.preventDefault(), { passive: false });
 function zoomBy(f) { camGoal = null; Z = clamp(Z*f, minZoom(), 10); }
 // --- la barre du téléphone : un gros bouton Construire qui ouvre la liste, le zoom, annuler la pose
@@ -6976,6 +7081,7 @@ function frame(now) {
     cam.x += (camGoal.x - cam.x)*k; cam.y += (camGoal.y - cam.y)*k; Z += (camGoal.Z - Z)*k;
     if (Math.abs(camGoal.x - cam.x) < 0.5 && Math.abs(camGoal.y - cam.y) < 0.5 && Math.abs(camGoal.Z - Z) < 0.01) camGoal = null;
   }
+  if (inertia) { cam.x += inertia.vx*dt; cam.y += inertia.vy*dt; const f = Math.exp(-dt*3.2); inertia.vx *= f; inertia.vy *= f; if (Math.hypot(inertia.vx, inertia.vy)*Z < 12) inertia = null; }
   clampCam();
   step(dt); render(now);
   { const c = $('c'), on = (state.shakeUntil || 0) > now; c.style.transform = on ? `translate(${(Math.random() - 0.5)*2*state.shakeAmp}px,${(Math.random() - 0.5)*2*state.shakeAmp}px)` : ''; }   // secousse d'une bombe
