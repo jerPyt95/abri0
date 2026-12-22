@@ -558,6 +558,34 @@
   /* pendant qu'on fait glisser la vue, les commandes s'effacent */
   body.phone.panning #mthumb,body.phone.panning #mzoom,body.phone.panning #mlevels,body.phone.panning #mfocus{opacity:.18;transition:opacity .2s}
   body.phone #mthumb,body.phone #mzoom,body.phone #mlevels,body.phone #mfocus{transition:opacity .35s}
+  /* ===== téléphone : le guide ===== */
+  #mCoach{display:none}
+  body.phone.phoneRun #mCoach:not([hidden]){display:block;position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 78px);z-index:6;padding:12px 14px 14px;border-radius:18px;background:linear-gradient(180deg,#2f3a34,#1e2521);border:1px solid #55635b;box-shadow:0 12px 30px rgba(0,0,0,.65);animation:dropIn .2s;overflow:hidden}
+  body.phone.sheetOpen #mCoach{display:none!important}
+  body.phone.panning #mCoach{opacity:.25;transition:opacity .2s}
+  #mCoach .cp{position:absolute;left:0;right:0;top:0;height:5px;background:#141917} #mCoach .cp i{display:block;height:100%;background:var(--ambre,#f2a531);transition:width .4s}
+  #mCoach .ch{display:flex;align-items:center;gap:12px} #mCoach .ci{font-size:30px;width:36px;text-align:center;flex:none} #mCoach .ct{flex:1;min-width:0}
+  #mCoach small{display:block;font:700 13px var(--corps);color:var(--ambre,#f2a531)} #mCoach .ct b{display:block;font:800 19px/1.2 var(--corps);color:var(--email,#ece4cf)}
+  #mCoach p{margin:6px 0 0;font:500 14.5px/1.4 var(--corps);color:#c9bfa6}
+  #mCoach .cx{width:44px;height:44px;margin:-6px -8px -6px 0;border:none;background:none;color:#9a917e;font-size:17px;flex:none}
+  #mCoach .cb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:12px;border:none;border-radius:14px;background:var(--ambre,#f2a531);color:#14110c;font:800 18px var(--corps)} #mCoach .cb em{font:700 15px var(--corps);opacity:.75}
+  #mCoach .cb:active{transform:scale(.98)}
+  body.phone.guided #mCoach .cb{animation:coachPulse 1.8s ease-in-out infinite} @keyframes coachPulse{50%{box-shadow:0 0 0 7px rgba(242,165,49,.22)}}
+  /* quand rien ne presse : une seule ligne, le bunker reste visible */
+  body.phone.phoneRun #mCoach.ok:not(.off):not([hidden]){display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px} #mCoach.ok .ch{flex:1;min-width:0;display:contents} #mCoach.ok .ci{order:1;font-size:24px;width:30px} #mCoach.ok .ct{order:2} #mCoach.ok .ct b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #mCoach.ok .cb{order:3;width:auto;min-height:46px;margin:0;padding:0 16px;font-size:16px;white-space:nowrap} #mCoach.ok .cx{order:4;width:38px;margin:0 -4px 0 -2px}
+  body.phone #report:not([hidden]){position:fixed;left:10px!important;right:10px!important;width:auto!important;bottom:calc(env(safe-area-inset-bottom) + 78px)!important;border-radius:18px;padding:14px 16px;font-size:15px;z-index:7} body.phone #report .rl{font-size:15px;line-height:1.4;margin:6px 0} body.phone #report .x{min-width:44px;min-height:44px;font-size:18px}
+  body.phone:has(#report:not([hidden])) :is(#mthumb,#mzoom,#mfocus){display:none!important}
+  #mCoach.ok small{color:#8fd98f} #mCoach.urg{border-color:#d9452b} #mCoach.urg small{color:#ff9a80}
+  body.phone.phoneRun #mCoach.off:not([hidden]){left:auto;right:10px;bottom:calc(env(safe-area-inset-bottom) + 200px);padding:0;border-radius:24px}
+  #mCoach .cr{min-height:46px;padding:0 16px;border:none;background:none;color:var(--email,#ece4cf);font:800 15px var(--corps)}
+  body.phone.phoneRun #mthumb,body.phone.phoneRun #mzoom,body.phone.phoneRun #mfocus:not([hidden]){bottom:calc(env(safe-area-inset-bottom) + 84px + var(--coach,0px))}
+  body.phone.guided #mlevels,body.phone.guided #mzoom,body.phone.guided #mthumb{display:none!important}   /* premiers pas : rien que le bunker et la consigne */
+  body.phone.avantUI #mtab [data-tab="dir"]{display:none} body.phone.avantUI.phoneRun #mtab{grid-template-columns:repeat(4,1fr)}
+  body.phone #nextStep{display:none!important}
+  @media (prefers-reduced-motion:reduce){body.phone.guided #mCoach .cb{animation:none}}
+  #mHelp .hp{margin:0 0 14px;font:500 16px/1.45 var(--corps);color:#ddd2b8;text-align:center}
+  #mHelp .ho{list-style:none;margin:0;padding:0;display:grid;gap:8px} #mHelp .ho li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#1c2320;border:1px solid #34403a;font:500 15.5px/1.35 var(--corps);color:#c9bfa6} #mHelp .ho i{font-style:normal;font-size:26px} #mHelp .ho b{color:var(--email,#ece4cf)}
+  #mHelp .hs{margin:12px 0 0;font:500 13.5px/1.45 var(--corps);color:#a89a80;text-align:center}
   /* téléphone et tablette */
   html,body{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
   #c{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -6527,6 +6555,7 @@ function phoneRender() {
     else if (d.classList.contains('kpi')) { ic = (d.querySelector('i') || {}).textContent || ''; t = (d.querySelector('b') || {}).textContent || ''; }
     else if (d.classList.contains('ctr')) { ic = CT[d.id] || ''; t = (d.querySelector('b') || {}).textContent || ''; }
     if (!t.trim() || d.id === 'kMoney') return '';
+    if (AV() && SIMPLE()) { if (d.id === 'kDate' && /^J/.test(t)) t = t.replace(/^J\D*/, '') + ' jours'; else t += { kDate: ' tension', kPres: ' prestige', kBeds: ' lits' }[d.id] || ''; }
     return `<span class="mg ${d.classList.contains('crit') ? 'crit' : d.classList.contains('warn') ? 'warn' : ''}"><i>${ic}</i>${t.trim()}</span>`; }).join('') + '<span class="mg more">⌄</span>';
   // la touche active, les pastilles
   const act = sheetOpen('hot') || (sheetOpen('build')) ? 'hot' : sheetOpen('list') || sheetOpen('shop') ? 'people' : sheetOpen('dir') ? 'dir' : sheetOpen('mAlerts') ? 'mAlerts' : sheetOpen('mMore') ? 'mMore' : '';
@@ -6550,6 +6579,7 @@ function phoneRender() {
       else pose.onclick = () => { POSE = null; state.hover3 = null; pose.onclick = null; phoneRender(); }; }
     pose.hidden = false; posePlace();
   } else { pose.hidden = true; pose.dataset.k = ''; pose.onclick = null; }
+  coachRender();
 }
 // --- la pose au doigt : un premier toucher choisit l'emplacement et montre ce qu'il coûte, « Confirmer » le pose
 let POSE = null;
@@ -6621,20 +6651,26 @@ function thumbInit() {
 // la première fois sur un téléphone : les gestes, puis l'installation en plein écran
 function phoneFirstRun() {
   if (!document.body.classList.contains('phone') || !$('intro').hidden) return;
+  if (AV() && !phoneFirstRun.but && (TEST !== null || !localStorage.getItem('abri0-but'))) {   // le but du jeu, puis le guide prend la main
+    phoneFirstRun.but = true;
+    const o = document.createElement('div'), A = state.av, sp = state.speed || 1; o.id = 'mHelp'; setSpeed(0);
+    o.innerHTML = `<div class="hc"><h3>${A.date === 'connue' ? `Catastrophe dans ${A.catDay - A.day} jours` : 'La catastrophe approche'}</h3><p class="hp">Vous avez ${fmtEur(state.money)} et un trou dans la terre. ${A.date === 'connue' ? 'Faites-en un abri où survivre.' : 'Personne ne sait quand elle frappera : faites-en vite un abri.'}</p><ol class="ho"><li><i>🏗</i><span><b>Construisez</b> les 8 salles indispensables</span></li><li><i>📦</i><span><b>Remplissez</b> les réserves</span></li><li><i>💰</i><span><b>Vendez</b> des places pour agrandir</span></li></ol><button>Commencer</button><p class="hs">Suivez la carte en bas de l’écran, elle dit toujours quoi faire. Glissez pour bouger, pincez pour zoomer.</p></div>`;
+    document.body.appendChild(o); o.querySelector('button').onclick = () => { if (TEST === null) { localStorage.setItem('abri0-but', '1'); localStorage.setItem('abri0-gestes', '1'); } o.remove(); setSpeed(sp); phoneRender(); }; return;
+  }
   if (!localStorage.getItem('abri0-gestes')) {
     const o = document.createElement('div'); o.id = 'mHelp';
     o.innerHTML = `<div class="hc"><h3>Prendre en main</h3><div class="hg"><div><i>☝️</i><b>Glisser</b><span>pour parcourir le bunker</span></div><div><i>🤏</i><b>Pincer</b><span>pour zoomer</span></div><div><i>👆</i><b>Toucher</b><span>une salle, un habitant</span></div><div><i>✋</i><b>Appui long</b><span>pour une fiche rapide</span></div></div><button>C’est parti</button></div>`;
     document.body.appendChild(o); o.querySelector('button').onclick = () => { localStorage.setItem('abri0-gestes', '1'); o.remove(); setTimeout(phoneFirstRun, 600); }; return;
   }
   const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-  if (!standalone && !localStorage.getItem('abri0-install')) {
+  if (!standalone && TEST === null && !GUIDED() && !localStorage.getItem('abri0-install')) {   // jamais pendant les premiers pas
     const c = document.createElement('div'); c.id = 'mInstall';
     c.innerHTML = `<i>📲</i><span><b>Jouer en plein écran</b><small>Touchez <span class="sh">⬆︎ Partager</span> puis « Sur l’écran d’accueil » : ABRI 0 s’ouvrira comme une appli, sans barre d’adresse.</small></span><button aria-label="Fermer">✕</button>`;
     document.body.appendChild(c); c.querySelector('button').onclick = () => { localStorage.setItem('abri0-install', '1'); c.remove(); };
   }
 }
 setTimeout(() => { if ($('mtop')) thumbInit(); }, 50);
-setInterval(() => { if (!document.getElementById('mHelp') && !document.getElementById('mInstall') && $('intro').hidden && !phoneFirstRun.done) { phoneFirstRun.done = true; setTimeout(phoneFirstRun, 1500); } }, 1000);
+setInterval(() => { if (!document.getElementById('mHelp') && !document.getElementById('mInstall') && $('intro').hidden && (!phoneFirstRun.done || (phoneFirstRun.done === 1 && !GUIDED()))) { phoneFirstRun.done = !phoneFirstRun.done && GUIDED() ? 1 : 2; setTimeout(phoneFirstRun, phoneFirstRun.done === 1 ? 300 : 1500); } }, 500);
 
 // --- téléphone : aucun texte trop petit dans les tiroirs et les fenêtres (les panneaux viennent de l'ordinateur)
 const SHEET_SEL = '#shop,#dir,#list,#cat,#fiche,#build,#modal,.msheet,#roomTip,#hotTip,#hot,#laws,#map,#rad';
@@ -6722,6 +6758,106 @@ function visitRender() {   // l'ascenseur des niveaux et la barre de visite
     }
     f.hidden = false; document.body.classList.add('focusing');
   } else { f.hidden = true; f.dataset.k = ''; document.body.classList.remove('focusing'); if (state.focus && !camGoal) state.focus = null; }
+}
+
+// =====================================================================
+//  Téléphone : le guide (22/12) — une seule consigne à la fois, un seul gros bouton, au-dessus des touches
+// =====================================================================
+const COACH = { k: null, skip: null, off: false, n: null };
+const GUIDED = () => AV() && SIMPLE() && state.blank && missingCore().length > 0;   // tant que l'indispensable manque : écran réduit au nécessaire
+const STOCKS = ['vivres', 'eau', 'carburant'];
+function stockPlan() {   // tout ce qu'il manque dans les réserves, et ce que ça coûte
+  return STOCKS.reduce((a, k) => { const it = SHOP.find(x => x[0] === k), q = Math.max(0, stockCap(k) - Math.floor(state.res[k] || 0)); return a + stockPrice(it[3])*q/it[2]; }, 0);
+}
+function buyStocks() {   // tout remplir d'un geste, un lot de chaque à tour de rôle pour ne rien oublier si l'argent manque
+  for (let g = 0; g < 60; g++) { const m = state.money; for (const k of STOCKS) buy(k); if (state.money === m) break; }
+  notify('Réserves remplies : vivres, eau et carburant.', 'ok', '📦');
+}
+const roomPrice = k => Math.round(BUILD[k].pieces*TIERS[state.tier || 'std'].cost);
+function bestRun(k) {   // le meilleur endroit pour une salle : le plus haut, le plus près de l'échelle
+  let best = null;
+  for (const c of CELLS) { const r = placementSimple(c, k); if (!r) continue; const v = r[0].l*1000 + Math.abs((r[0].x0 + r[r.length - 1].x1)/2 - 340); if (!best || v < best.v) best = { v, r }; }
+  return best && best.r;
+}
+function coachPrice(k) {   // prix tout compris (creusement inclus) à cet endroit : { txt, ok }
+  const key = [k, state.tier, SITES.length, SROOMS.length, CELLS.filter(c => c.state !== 'roche').length].join('|');
+  if (coachPrice.k !== key) { coachPrice.k = key; const r = bestRun(k), t = state.tool; state.tool = k; coachPrice.dig = r ? digExtra(r).eur : 0; coachPrice.r = !!r; state.tool = t; }
+  const pc = roomPrice(k); if (!AV()) return { txt: costTxt(pc), ok: coachPrice.r && canPay(pc) };
+  const e = pc*piecePrice() + coachPrice.dig; return { txt: fmtEur(e), ok: coachPrice.r && state.money >= e };
+}
+function coachBuild(k) {   // la salle est choisie ET placée au meilleur endroit : il ne reste qu'à confirmer
+  closeSheets(); pickHot(k); COACH.k = k; POSE = null;
+  const r = bestRun(k); if (!r) { phoneRender(); return; }
+  const w = r[r.length - 1].x1 - r[0].x0;
+  camGoal = null; inertia = null; state.focus = null;
+  Z = clamp(innerWidth/Math.max(260, w + 150), minZoom(), 3); cam.x = ((r[0].x0 + r[r.length - 1].x1)/2 + 340)/2; cam.y = LV[r[0].l] + 10; clampCam();
+  requestAnimationFrame(() => requestAnimationFrame(() => {   // la vue est en place : on désigne l'endroit
+    if (!state.build || state.tool !== k) return;
+    posePick(((r[0].x0 + r[0].x1)/2 - camX)*Z, (LV[r[0].l] - RH/2 - camY)*Z);
+  }));
+  phoneRender();
+}
+function coachDay() { COACH.skip = AV() ? state.av.day : state.day; COACH.av = AV(); setSpeed(20); }
+function coachStep() {   // { i, k : surtitre, t : quoi, s : pourquoi, b : [bouton, action, prix], p : avancement 0..1, c }
+  if (state.build && BUILD[state.tool]) return { i: '👆', k: BUILD[state.tool].nom, t: 'Touchez une zone verte', s: 'C’est là que la salle peut aller.' };
+  if (COACH.skip !== null) return { i: '⏩', k: 'Le temps accélère', t: 'Jusqu’à demain…', s: '', b: ['Arrêter', () => { COACH.skip = null; setSpeed(1); }], c: 'ok' };
+  if (!AV()) {
+    const going = k => SITES.some(x => x.type === k), a = simpleAlerts().find(x => !(x.k && going(x.k)));
+    if (a) { const pr = a.k && coachPrice(a.k), ok = pr && pr.ok; return { i: a.ic, k: 'Urgent', t: a.k ? BUILD[a.k].nom : 'À régler', s: a.t + (a.k && !ok ? ' Il manque des pièces détachées pour construire.' : ''), b: ok ? ['Construire', () => coachBuild(a.k), pr.txt] : a.k ? ['Jour suivant', coachDay] : ['Ouvrir le bureau', () => phoneTab('dir')], c: 'urg' }; }
+    if (!hasRoom('serre') && !hasRoom('champi') && !going('serre') && coachPrice('serre').ok) return { i: '🌱', k: 'Prochaine étape', t: 'Produire des vivres', s: 'Sans serre, la réserve finira par s’épuiser.', b: ['Construire', () => coachBuild('serre'), coachPrice('serre').txt] };
+    return { i: '✅', k: 'Tout va bien', t: 'Rien d’urgent', s: '', b: ['Jour suivant', coachDay], c: 'ok' };
+  }
+  const total = NEEDS.length + 1, miss = missingCore(), todo = miss.filter(([k]) => !SITES.some(x => x.type === k));
+  if (todo.length) {
+    const [k, , why] = todo[0], done = NEEDS.length - todo.length, pr = coachPrice(k), ok = pr.ok;
+    return { i: ROOM_IC[k] || '🏗', k: `Étape ${done + 1} sur ${total}`, t: `Construire : ${BUILD[k].nom.toLowerCase()}`, s: ok ? why[0].toUpperCase() + why.slice(1) + '.' : 'Pas assez d’argent : vendez d’abord des places.', p: done/total,
+      b: ok ? ['Construire', () => coachBuild(k), pr.txt] : ['Vendre', () => { SHOP_OPEN.add('offres'); if ($('shop').hidden) phoneTab('shop'); }] };
+  }
+  if (miss.length) return { i: '🏗', k: `Étape ${total - 1} sur ${total}`, t: 'Les travaux se terminent', s: 'Encore quelques secondes.', p: (total - 1)/total, c: 'ok' };
+  // l'ordre : vendre ce qu'on peut, un dortoir de plus pour vendre encore, puis les réserves ; quand la date approche, les réserves d'abord
+  const A = state.av, soon = A.date === 'connue' ? A.catDay - A.day <= 5 : A.tension > 65;
+  const low = STOCKS.some(k => (state.res[k] || 0) < stockCap(k)*0.6) && state.money > 40;
+  const stocks = { i: '📦', k: soon ? 'Ça approche' : 'Avant la catastrophe', t: 'Remplir les réserves', s: 'Vivres, eau et carburant. Plus on attend, plus c’est cher.', b: ['Tout acheter', buyStocks, fmtEur(Math.min(state.money, stockPlan()))] };
+  if (low && soon) return stocks;
+  const of = A.offers.filter(o => !offerBlock(o)).sort((a, b) => b.price - a.price)[0];
+  if (of) return { i: '💰', k: 'Gagner de l’argent', t: `La famille ${of.fam} veut entrer`, s: `${of.members.length} place${of.members.length > 1 ? 's' : ''} à vendre dans vos dortoirs.`, b: ['Vendre', () => sellOffer(of.id), '+ ' + fmtEur(of.price)] };
+  if (bedsTotal() <= teamN() && coachPrice('dortoir').ok && !SITES.some(x => x.type === 'dortoir')) return { i: '🛏', k: total === 9 && !A.clients.length ? 'Étape 9 sur 9' : 'Gagner de l’argent', t: 'Construire un dortoir de plus', s: 'Des familles paient cher pour une place à l’abri.', b: ['Construire', () => coachBuild('dortoir'), coachPrice('dortoir').txt] };
+  if (low && state.money >= Math.min(stockPlan(), 250)) return stocks;
+  for (const [k, t, y] of [['serre', 'Cultiver des vivres', 'Une serre nourrit le bunker quand la réserve baisse.'], ['atelier', 'Équiper un atelier', 'On y répare les machines et on y fabrique des pièces.'], ['commune', 'Ouvrir une salle commune', 'Un endroit pour souffler : le moral tient mieux.']])
+    if (!hasRoom(k) && !SITES.some(x => x.type === k) && coachPrice(k).ok && state.money - 150 > BUILD[k].pieces*piecePrice()) return { i: ROOM_IC[k] || '🏗', k: 'Pour tenir longtemps', t, s: y, b: ['Construire', () => coachBuild(k), coachPrice(k).txt] };
+  const spare = ['meds', 'pieces'], last = A.date === 'connue' ? A.catDay - A.day <= 2 : A.tension > 80;   // l'argent ne vaudra plus rien : on le change en pièces avant la fin
+  if (last && state.money > 80 && spare.some(k => stockCap(k) - (state.res[k] || 0) >= 1)) return { i: '🔧', k: 'Dernière chance', t: 'Changer l’argent en pièces', s: 'Après la catastrophe, l’argent ne vaut plus rien. Les pièces servent à construire et à réparer.', b: ['Tout échanger', () => { for (let g = 0; g < 80; g++) { const m = state.money; for (const k of spare) buy(k); if (state.money === m) break; } notify('L’argent est devenu des pièces et des médicaments.', 'ok', '🔧'); }, fmtEur(state.money)] };
+  const j = state.av.date === 'connue' ? Math.max(0, state.av.catDay - state.av.day) : null;
+  return { i: '✅', k: 'Bunker prêt', t: j === null ? 'La catastrophe peut arriver' : j ? `Encore ${j} jour${j > 1 ? 's' : ''}` : 'C’est pour aujourd’hui', s: '', b: ['Jour suivant', coachDay], c: 'ok' };
+}
+function coachOverview() {   // les premiers pas finis : on recule pour voir tout le bunker
+  const R = SROOMS.filter(r => r.type || r.id === 'sas'), x0 = Math.min(...R.map(r => r.x0)), x1 = Math.max(...R.map(r => r.x1)), y0 = LV[0] - RH, y1 = Math.max(...R.map(r => LV[r.l])), top = 110, bot = 270;
+  const z = clamp(Math.min(innerWidth/(x1 - x0 + 24), (innerHeight - top - bot)/(y1 - y0)), minZoom(), 3);
+  camGoal = { x: (x0 + x1)/2, y: (y0 + y1)/2 + (bot - top)/2/z, Z: z };
+}
+function coachRender() {
+  let el = $('mCoach'); if (!el) { el = document.createElement('div'); el.id = 'mCoach'; el.hidden = true; document.body.appendChild(el); }
+  const B = document.body.classList;
+  if (state.build && COACH.k && posePick.done) { toggleBuild(); B.remove('hotOpen', 'building'); $('hotTip').hidden = true; POSE = null; state.hover3 = null; posePick.done = false; COACH.k = null; }   // posée : on enchaîne sur l'étape suivante
+  if (!state.build) COACH.k = null;
+  if (COACH.skip !== null && !state.modal && (COACH.av !== AV() || (AV() ? state.av.day : state.day) !== COACH.skip)) { COACH.skip = null; if (state.speed) setSpeed(1); }
+  { const g = GUIDED(); if (B.contains('guided') && !g && AV()) coachOverview(); B.toggle('guided', g); } B.toggle('avantUI', AV() && SIMPLE());
+  const show = SIMPLE() && state.view === 'side' && !state.over && !state.modal && !POSE && !document.getElementById('mHelp') && $('report').hidden;
+  const n = show ? coachStep() : null;
+  if (n && n.c === 'urg' && COACH.off && COACH.off !== n.s) COACH.off = false;   // une urgence nouvelle rouvre la carte
+  el.hidden = !n; if (!n) { document.body.style.setProperty('--coach', '0px'); return; }
+  const key = COACH.off ? 'off' + (n.c || '') : [n.k, n.t, n.s, n.b && n.b[0], n.b && n.b[2]].join('|');
+  if (el.dataset.k !== key) {
+    el.dataset.k = key; el.className = (COACH.off ? 'off ' : '') + (n.c || '');
+    if (COACH.off) { el.innerHTML = '<button class="cr" aria-label="Que faire maintenant ?">🎯 Que faire ?</button>'; el.querySelector('.cr').onclick = () => { COACH.off = false; phoneRender(); }; }
+    else {
+      el.innerHTML = `${n.p != null ? `<div class="cp"><i style="width:${Math.max(4, Math.round(n.p*100))}%"></i></div>` : ''}<div class="ch"><span class="ci">${n.i}</span><span class="ct"><small>${n.k}</small><b>${n.t}</b></span>${state.build ? '' : '<button class="cx" aria-label="Réduire le guide">✕</button>'}</div>${n.s ? `<p>${n.s}</p>` : ''}${n.b ? `<button class="cb">${n.b[0]}${n.b[2] ? `<em>${n.b[2]}</em>` : ''}</button>` : ''}`;
+      const b = el.querySelector('.cb'), x = el.querySelector('.cx');
+      if (b) b.onclick = () => { if (navigator.vibrate) navigator.vibrate(10); const st = coachStep(); if (st.b) st.b[1](); el.dataset.k = ''; updateUI(true); phoneRender(); };
+      if (x) x.onclick = () => { COACH.off = n.s; el.dataset.k = ''; phoneRender(); };
+    }
+  }
+  document.body.style.setProperty('--coach', COACH.off ? '0px' : (el.offsetHeight + 10) + 'px');
 }
 
 // =====================================================================
