@@ -3153,6 +3153,7 @@ function restoreGame() {
 }
 function floorBed(x, l = 2) { const bed = spot('bed', [25, 22], 25.5, 22.5, UP, 'lie', {}); setSide(bed, x + 5, l, 1, 'lie', { bedX: x, bedY: LV[l] - 2 }); bed.floor = true; return bed; }
 function newGame() {   // la partie en cours reste dans la liste de l'accueil
+  if (TEST !== null) { location.reload(); return; }
   saveGame(); state.noSave = true; localStorage.setItem(ACT_KEY, ''); location.reload();
 }
 
@@ -7212,7 +7213,9 @@ addEventListener('keyup', e => keys.delete(e.code));
 //  Démarrage
 // ---------------------------------------------------------------------
 resize(); MAP = bakeMap();
-const restored = restoreGame();
+const TEST = new URLSearchParams(location.search).get('test');   // ?test : partie de travail refaite à chaque rechargement, jamais enregistrée (null = jeu normal)
+if (TEST !== null) state.noSave = true;
+const restored = TEST === null && restoreGame();
 bakeSide(); setSpeed(1);
 for (const p of people) {
   if (p.dead || p.hidden) continue;
@@ -7250,6 +7253,33 @@ $('quickGo').onclick = () => {   // nouvelle partie en un clic : mode simple, da
   OPT.mode = 'simple'; startGame(false);
 };
 if (!restored && sessionStorage.getItem('bunker-quickgo')) { sessionStorage.removeItem('bunker-quickgo'); OPT.mode = 'simple'; setTimeout(() => startGame(false), 0); }
+function testGame(kind) {   // ?test = bunker monté et habité (nucléaire), ?test=zombie, ?test=avant = préparatifs à zéro
+  state.noSave = true; state.mode = 'simple';
+  startAvant({ cat: kind === 'zombie' ? 'zombie' : 'nuke', date: 'connue', cli: 'varies' });
+  if (kind !== 'avant') {
+    const put = (type, l, left) => {
+      const free = CELLS.filter(c => c.l === l && !c.shaft && c.state !== 'salle' && (left ? c.x1 <= SHAFT[0] : c.x0 >= SHAFT[1])).sort((a, b) => left ? b.x0 - a.x0 : a.x0 - b.x0).slice(0, BUILD[type].n);
+      if (free.length === BUILD[type].n) createRoom(type, Math.min(...free.map(c => c.x0)), Math.max(...free.map(c => c.x1)), l, free);
+    };
+    for (const a of [['generateur', 1, 1], ['cuve', 1, 1], ['dortoir', 1, 0], ['refectoire', 1, 0], ['eau', 2, 1], ['sanitaires', 2, 1], ['cuisine', 2, 0], ['dortoir', 2, 0], ['infirmerie', 3, 1], ['fosse', 3, 1], ['serre', 3, 0],
+      ['reserve', 4, 1], ['champi', 4, 1], ['commune', 4, 0], ['atelier', 5, 1], ['securite', 5, 0], ...(kind === 'zombie' ? [['armurerie', 5, 0], ['quarantaine', 5, 1]] : [])]) put(...a);
+    for (let g = 0; g < 20; g++) for (const k of ['vivres', 'eau', 'carburant', 'meds', 'pieces', 'combis', ...(kind === 'zombie' ? ['ammo'] : [])]) buy(k);
+    catastrophe();
+    for (let i = 0; i < 4; i++) admit(newcomerDef());
+    $('modal').hidden = true; state.modal = null; state.modalQueue = [];   // on arrive directement dans le bunker
+    autoAssign();
+    if (innerWidth >= 760) {   // cadrer le bunker entre les cadrans du haut et la barre du bas
+      const top = 175, bot = 135, R = SROOMS.filter(r => r.type), x0 = Math.min(...R.map(r => r.x0)), x1 = Math.max(...R.map(r => r.x1)), y0 = LV[0] - RH, y1 = Math.max(...R.map(r => LV[r.l])) + 12;
+      const z = clamp(Math.min((innerWidth - 60)/(x1 - x0), (innerHeight - top - bot)/(y1 - y0)), fitView('side'), 4);
+      camGoal = { x: (x0 + x1)/2, y: (y0 + y1)/2 - (top - bot)/2/z, Z: z };
+    }
+  }
+  $('intro').hidden = true; setSpeed(1); $('modeBtn').querySelector('span').textContent = 'Simple'; updateUI(true);
+}
+if (TEST !== null) {
+  $('homeBtn').onclick = () => { location.href = location.pathname; };   // l'accueil ramène aux vraies parties
+  setTimeout(() => testGame(TEST), 0);
+}
 let last = performance.now();
 function clampCam() {   // vue de face : la caméra ne sort jamais du terrain
   if (state.view !== 'side') return;
